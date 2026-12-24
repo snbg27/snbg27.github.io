@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Samuel &amp; Nathalie — 24 juillet 2027</title>
+<meta name="description" content="Samuel et Nathalie se marient le 24 juillet 2027 à Neuville-sur-Brenne. Programme, hébergement et réponse à l'invitation.">
+<style>
+  :root {
+    --brume: #F5F3FB;
+    --sauge-pale: #E3EEDD;
+    --sauge: #BFD8B8;
+    --sauge-fonce: #4F7A4B;
+    --bleuet: #A8C4EE;
+    --bleuet-fonce: #4B6FB5;
+    --coquelicot: #F2A7A0;
+    --coquelicot-fonce: #E9877E;
+    --bouton-d-or: #F5DC86;
+    --encre: #2B3A34;
+    --encre-douce: #566259;
+    --trait: #CFC8E0;
+    --titre: "Fraunces", Georgia, "Times New Roman", serif;
+    --texte: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--brume);
+    color: var(--encre);
+    font-family: var(--texte);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { font-family: var(--titre); font-weight: 600; line-height: 1.1; margin: 0; }
+  p { margin: 0 0 1rem; max-width: 62ch; }
+  a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+  :focus-visible { outline: 3px solid var(--bleuet-fonce); outline-offset: 3px; border-radius: 6px; }
+
+  .contenu { width: min(100% - 2.5rem, 62rem); margin-inline: auto; }
+
+  /* ---------- Bandeau d'ouverture ---------- */
+  .hero {
+    position: relative;
+    background: var(--sauge-pale);
+    min-height: min(100svh, 46rem);
+    padding: clamp(2rem, 6vw, 4.5rem) 0 15rem;
+    overflow: hidden;
+  }
+  .hero .contenu { position: relative; z-index: 2; }
+  .kicker { font-size: 1.15rem; font-weight: 500; color: var(--encre-douce); margin-bottom: .5rem; }
+  h1 {
+    font-size: clamp(3.4rem, 13vw, 8.5rem);
+    font-weight: 500;
+    font-variation-settings: "opsz" 144;
+    letter-spacing: -0.02em;
+  }
+  h1 span { display: block; }
+  h1 .et { font-style: italic; padding-left: clamp(1rem, 8vw, 6rem); color: var(--coquelicot-fonce); }
+  .quand { font-size: clamp(1.15rem, 2.6vw, 1.5rem); margin: 1.5rem 0 1.75rem; font-weight: 500; }
+  #meadow { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: clamp(11rem, 30vw, 17rem); z-index: 1; }
+
+  .tige { transform-box: fill-box; transform-origin: 50% 100%; animation: balancer 7s ease-in-out infinite alternate; }
+  @keyframes balancer { from { transform: rotate(-1.6deg); } to { transform: rotate(1.6deg); } }
+
+  /* ---------- Boutons ---------- */
+  .btn {
+    display: inline-block;
+    font: 700 1.05rem/1 var(--texte);
+    padding: 1rem 1.6rem;
+    border: 2px solid var(--encre);
+    border-radius: 999px;
+    background: var(--coquelicot);
+    color: var(--encre);
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color .15s, transform .15s;
+  }
+  .btn:hover { background: var(--coquelicot-fonce); }
+  .btn:active { transform: translateY(1px); }
+  .btn[disabled] { opacity: .6; cursor: progress; }
+  .btn-second { background: transparent; border-color: var(--sauge-fonce); color: var(--sauge-fonce); }
+  .btn-second:hover { background: var(--sauge-pale); }
+  .lien {
+    background: none; border: 0; padding: .25rem .1rem; font: inherit; font-weight: 600;
+    color: var(--encre-douce); text-decoration: underline; cursor: pointer;
+  }
+
+  /* ---------- Sections ---------- */
+  section { padding: clamp(3rem, 8vw, 5.5rem) 0 0; }
+  section:last-of-type { padding-bottom: 4rem; }
+  h2 { font-size: clamp(2rem, 5vw, 3rem); margin-bottom: 1.25rem; font-variation-settings: "opsz" 72; }
+  .tbc { background: var(--bouton-d-or); border-radius: 6px; padding: .05rem .45rem; font-size: .9rem; font-weight: 600; white-space: nowrap; }
+
+  .programme { display: grid; grid-template-columns: max-content 1fr; gap: 1.1rem 2rem; margin: 2rem 0 0; }
+  .programme dt { font-family: var(--titre); font-size: 1.5rem; font-weight: 600; color: var(--sauge-fonce); }
+  .programme dd { margin: 0; padding-top: .2rem; }
+  .programme dd strong { display: block; font-size: 1.15rem; }
+
+  .villes { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1.75rem 0 .75rem; padding: 0; list-style: none; }
+  .villes a {
+    display: inline-block; padding: .8rem 1.3rem; border-radius: 999px; font-weight: 700; text-decoration: none;
+    border: 2px solid var(--encre); color: var(--encre); transition: transform .15s;
+  }
+  .villes li:nth-child(4n+1) a { background: var(--sauge); }
+  .villes li:nth-child(4n+2) a { background: var(--bleuet); }
+  .villes li:nth-child(4n+3) a { background: var(--bouton-d-or); }
+  .villes li:nth-child(4n+4) a { background: var(--coquelicot); }
+  .villes a:hover { transform: translateY(-2px); }
+  .note { color: var(--encre-douce); font-size: .98rem; }
+
+  /* ---------- Formulaire ---------- */
+  form { margin-top: 2rem; display: grid; gap: 1.75rem; }
+  .bloc { display: grid; gap: 1rem; }
+  .duo { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; }
+  label, .etiquette { display: grid; gap: .35rem; font-weight: 600; }
+  .aide { font-weight: 400; color: var(--encre-douce); font-size: .95rem; }
+  input[type=text], input[type=email], input[type=tel], input[type=date], textarea {
+    font: inherit; font-weight: 400; color: inherit;
+    width: 100%; padding: .75rem .9rem; background: #fff;
+    border: 1.5px solid var(--trait); border-radius: 12px;
+  }
+  textarea { min-height: 5.5rem; resize: vertical; }
+  input[type=radio], input[type=checkbox] { accent-color: var(--bleuet-fonce); width: 1.15rem; height: 1.15rem; margin: 0; flex: none; }
+  .choix { display: flex; align-items: center; gap: .6rem; font-weight: 500; }
+  fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+  legend { padding: 0; font-weight: 700; margin-bottom: .6rem; }
+  .options { display: flex; flex-wrap: wrap; gap: .6rem 1.4rem; }
+  .options.colonne { flex-direction: column; gap: .7rem; }
+
+  .personne {
+    background: #fff;
+    border-radius: 22px;
+    border: 1.5px solid var(--trait);
+    border-left: 10px solid var(--teinte, var(--sauge));
+    padding: 1.4rem 1.4rem 1.5rem;
+    display: grid; gap: 1.1rem;
+  }
+  .personne-entete { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+  .personne h3 { font-size: 1.45rem; }
+  .moments[hidden] { display: none; }
+
+  .statut { min-height: 1.5rem; font-weight: 600; }
+  .statut.erreur { color: #A3352B; }
+  .piege { position: absolute; left: -9999px; height: 0; overflow: hidden; }
+
+  .merci { background: #fff; border: 1.5px solid var(--trait); border-left: 10px solid var(--sauge); border-radius: 22px; padding: 2rem; margin-top: 2rem; }
+  .merci h3 { font-size: 1.9rem; margin-bottom: .75rem; }
+
+  footer { padding: 2rem 0 3rem; color: var(--encre-douce); background: var(--sauge-pale); margin-top: 4rem; }
+
+  @media (max-width: 34rem) {
+    .programme { grid-template-columns: 1fr; gap: .1rem; }
+    .programme dd { margin-bottom: 1.1rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .tige { animation: none; }
+    .btn, .villes a { transition: none; }
+  }
+
+/* Thème du faire-part : ivoire, rose Pink Peacock, orange et fleurs des champs. */
+:root{--brume:#fffaf6;--sauge-pale:#fcf1ec;--sauge:#e0e9d8;--sauge-fonce:#655c4e;--bleuet:#f8d3d9;--bleuet-fonce:#a41d56;--coquelicot:#f8d6df;--coquelicot-fonce:#b91c5d;--bouton-d-or:#ffdfbd;--encre:#392f2d;--encre-douce:#6c5752;--trait:#ead9d2;--titre:Georgia,'Times New Roman',serif;--texte:system-ui,-apple-system,'Segoe UI',sans-serif;--orange:#ec741f;--fuchsia:#b91c5d}
+[hidden]{display:none!important}body{font-size:1rem}a,button{-webkit-tap-highlight-color:transparent}.contenu{width:min(100% - 2.5rem,68rem)}section{scroll-margin-top:90px;padding:4.5rem 0 0}.site-nav{position:sticky;top:0;z-index:10;background:#fffaf6f5;backdrop-filter:blur(12px);border-bottom:1px solid #ecddd4}.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:64px}.monogram{font-family:Georgia,serif;font-size:1.55rem;font-style:italic;color:var(--fuchsia);text-decoration:none;white-space:nowrap}.nav-links{display:flex;gap:clamp(.65rem,2vw,1.8rem);flex-wrap:wrap;align-items:center;font-size:.88rem}.nav-links a{text-decoration:none}.nav-links a:hover{color:var(--fuchsia)}.nav-rsvp{color:#fff!important;background:var(--fuchsia);padding:.55rem .95rem;border-radius:99px}
+.hero{min-height:0;padding:3.2rem 0 0;text-align:center;background:radial-gradient(ellipse at 50% 30%,#fffdf9 12%,#fdf1ea 80%)}.hero .contenu{z-index:2}.hero h1{font-size:clamp(3rem,8vw,6.1rem);font-weight:400;line-height:1.05;letter-spacing:-.045em;color:#3c342f}.hero h1 span{display:inline}.hero h1 .et{padding:0;color:var(--fuchsia);font-weight:400}.hero .kicker{margin:0 auto .8rem;font-size:.82rem;letter-spacing:.21em;text-transform:uppercase;color:#7a615a}.hero .quand{font-size:clamp(1rem,2.4vw,1.25rem);margin:1rem auto}.hero p{margin-inline:auto}.hero .intro-text{max-width:44ch;font-size:1.07rem}.hero .date-line{display:inline-flex;gap:.45rem;align-items:center;color:#fff;background:#b91c5d;padding:.42rem 1rem;border-radius:30px;font-weight:650;font-size:.86rem}.countdown{display:flex;justify-content:center;gap:clamp(.8rem,4vw,2.1rem);margin:1.15rem auto 0}.countdown div{min-width:55px;display:grid;line-height:1.25}.countdown b{font:400 1.7rem Georgia,serif;color:#b91c5d;font-variant-numeric:tabular-nums}.countdown small{font-size:.72rem;color:#79675c}.wedding-flowers{position:relative;max-width:1000px;height:clamp(92px,17vw,174px);overflow:hidden;margin:1.1rem auto 0;mix-blend-mode:multiply;mask-image:linear-gradient(to bottom,transparent 0%,black 14%,black 92%,transparent 100%)}.wedding-flowers img{position:absolute;width:124%;height:auto;max-width:none;left:-12%;top:0;transform:translateY(-61.7%);filter:saturate(1.09);pointer-events:none}.wedding-flowers:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#fdf1ea 0%,transparent 9%,transparent 91%,#fdf1ea 100%);opacity:.85}
+.btn{background:var(--fuchsia);color:white;border:1px solid var(--fuchsia);font-size:.95rem;line-height:1.2;padding:.85rem 1.2rem}.btn:hover{background:#971449;color:#fff}.btn-second{background:transparent;color:var(--fuchsia);border-color:#cf7a97}.btn-second:hover{background:#fae3ec;color:#971449}.center{text-align:center}.center p{margin-inline:auto}.section-lead{font-size:1.05rem;color:#6c5752}.film{padding-top:2.4rem}.film h2{margin-bottom:.5rem}.film-frame{overflow:hidden;position:relative;border-radius:20px;border:1px solid #ece1d9;box-shadow:0 12px 40px #73452e13;background:#e6ead9}.film-preview{width:100%;aspect-ratio:16/9;display:block;border:0;pointer-events:none}.film-cover{position:absolute;inset:0;display:grid;place-items:center;cursor:pointer;background:linear-gradient(0deg,#241a2370,transparent 65%);border:0;width:100%;color:#fff}.film-cover .play-circle{display:grid;place-items:center;width:78px;height:78px;background:#fffaf1e8;border:2px solid #fff;border-radius:50%;font-size:28px;color:var(--fuchsia);box-shadow:0 5px 35px #49302445;padding-left:4px}.film-cover .caption-play{position:absolute;bottom:5%;left:0;right:0;font-weight:650;text-shadow:0 1px 5px #332222}.film-toolbar{display:flex;gap:1rem;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:.8rem 0;font-size:.88rem;color:#6c5752}.game-live{display:block;width:100%;height:clamp(310px,73vw,825px);border:0;background:#f2f1e8}.quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:1.8rem}.quick-grid a{padding:1.05rem;border:1px solid var(--trait);background:#fff;text-decoration:none;border-radius:15px;display:grid;gap:.35rem;color:#513e3c}.quick-grid a:hover{border-color:var(--fuchsia)}.quick-grid b{color:var(--fuchsia);font-size:1.05rem}.quick-grid small{font-size:.8rem;color:var(--encre-douce)}.quick-grid .featured{background:#fce7ef}.news-box{border:1px solid #f0cbaa;border-left:5px solid var(--orange);border-radius:15px;padding:1.25rem 1.5rem;background:#fff3e4}.news-box h3{margin:0 0 .45rem;font-size:1.35rem}.news-box p{margin:0}.programme{padding:1.5rem 1.7rem;background:#fff;border:1px solid var(--trait);border-radius:20px;gap:1.3rem 2rem}.programme dt{color:#b91c5d}.two-cards{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.info-card{padding:1.4rem;background:#fff;border:1px solid var(--trait);border-radius:16px}.info-card h3{font-size:1.35rem;margin-bottom:.6rem}.info-card p:last-child{margin-bottom:0}.villes a{border:1px solid #e6cdc0!important;background:#fff!important;font-size:.9rem}.villes li:nth-child(odd) a{background:#ffe5cf!important}.villes li:nth-child(even) a{background:#fbe2ec!important}.form-wrap{max-width:780px}.personne{border-left-width:5px}.form-intro{padding:1rem 1.2rem;background:#fff1e0;border-radius:12px;font-size:.9rem}.faq details{background:#fff;border:1px solid var(--trait);border-radius:12px;padding:1rem 1.2rem;margin:.75rem 0}.faq summary{font-weight:650;cursor:pointer}.faq details p{margin:.7rem 0 0}footer{margin-top:4rem;padding:2.5rem 0;background:#fbeae7;border-top:1px solid var(--trait);text-align:center}footer p{margin-inline:auto}.footer-links{display:flex;justify-content:center;gap:1.25rem;flex-wrap:wrap;margin-top:.7rem;font-size:.85rem}.footer-brand{font-family:Georgia,serif;font-size:1.5rem;color:var(--fuchsia)}.consent{padding:.8rem;background:#fff3e6;border-radius:10px;font-size:.85rem}.notice-draft{font-size:.88rem;color:#695750}.nav-small{display:none}
+@media(max-width:720px){.nav-inner{flex-wrap:wrap;justify-content:center;padding:.5rem 0;gap:.2rem}.nav-links{justify-content:center;gap:.65rem;font-size:.77rem}.monogram{font-size:1.35rem}.nav-rsvp{padding:.3rem .6rem}.hero{padding-top:2.1rem}.hero h1 span{display:block}.hero h1 .et{display:block}.wedding-flowers{height:clamp(75px,23vw,120px)}.quick-grid{grid-template-columns:1fr 1fr}.two-cards{grid-template-columns:1fr}section{padding-top:3rem;scroll-margin-top:100px}.film-cover .play-circle{width:58px;height:58px;font-size:22px}.programme{padding:1.1rem}.duo{grid-template-columns:1fr}.film-toolbar{gap:.4rem;font-size:.78rem}}@media(prefers-reduced-motion:reduce){.wedding-flowers img{filter:none}}
+</style>
+</head>
+<body>
+
+<nav class="site-nav" aria-label="Navigation principale"><div class="contenu nav-inner"><a class="monogram" href="#accueil">S &amp; N</a><div class="nav-links"><a href="#film">Introduction</a><a href="#programme">Programme</a><a href="#lieux">Lieux</a><a href="#logement">Hébergement</a><a href="#repondre" class="nav-rsvp">Répondre</a></div></div></nav>
+<header id="accueil" class="hero">
+<div class="contenu">
+<p class="kicker">Nous nous marions !</p>
+<h1><span>Samuel</span> <span class="et">&amp; Nathalie</span></h1>
+<p class="quand">Samedi 24 juillet 2027 · Neuville-sur-Brenne</p>
+<p class="intro-text">Une journée entourés de ceux qui comptent pour nous. On a hâte de la partager avec vous !</p>
+<div class="countdown" id="countdown" aria-label="Compte à rebours avant le mariage"><div><b id="days">—</b><small>jours</small></div><div><b id="hours">—</b><small>heures</small></div><div><b id="mins">—</b><small>minutes</small></div><div><b id="secs">—</b><small>secondes</small></div></div>
+</div><div class="wedding-flowers" aria-hidden="true"><img src="assets/faire-part.webp" alt=""></div>
+</header>
+<main>
+<section id="film" class="film"><div class="contenu"><div class="center"><h2>Tout commence ici…</h2><p class="section-lead">Une petite surprise avant de découvrir la suite.</p></div>
+<div class="film-frame" id="film-frame"><iframe class="film-preview" src="jeu.html?apercu=1" title="Aperçu de l'introduction" tabindex="-1" aria-hidden="true" loading="eager"></iframe><button class="film-cover" id="play-intro" aria-label="Lancer l’introduction"><span class="play-circle">▶</span><span class="caption-play">Lancer l’introduction</span></button></div>
+<div class="film-toolbar"><a href="#repondre">Aller directement à la réponse</a><button type="button" class="lien" id="close-game" hidden>Fermer et revenir à l'aperçu</button></div>
+<div class="quick-grid"><a class="featured" href="#repondre"><b>Je réponds</b><small>Présence et informations utiles</small></a><a href="#programme"><b>Le programme</b><small>Les temps forts du week-end</small></a><a href="#lieux"><b>Les lieux</b><small>Adresses et itinéraires</small></a><a href="#logement"><b>Où dormir ?</b><small>Préparer votre séjour</small></a></div>
+</div></section>
+<section id="actualites"><div class="contenu"><div class="news-box"><h3>Les dernières nouvelles</h3><p>Le site se prépare ! Les adresses précises, les horaires complémentaires et la date limite de réponse seront annoncés ici.</p></div></div></section>
+  <section id="programme">
+    <div class="contenu">
+      <h2>Le programme</h2>
+      <p>Tout commence à 14&nbsp;h devant la mairie. Pour le reste, on vous donnera les horaires précis un peu plus près de la date.</p>
+      <dl class="programme">
+        <dt>14&nbsp;h</dt>
+        <dd><strong>La cérémonie</strong>Mairie de Neuville-sur-Brenne <span class="tbc">adresse à compléter</span></dd>
+        <dt>Ensuite</dt>
+        <dd><strong>Le vin d'honneur</strong>Lieu de réception <span class="tbc">à confirmer</span></dd>
+        <dt>En soirée</dt>
+        <dd><strong>Le dîner</strong>Et la suite, pour ceux qui ont l'énergie.</dd>
+        <dt>Dimanche</dt>
+        <dd><strong>Le brunch</strong>Dimanche 25 juillet, pour se dire au revoir en douceur <span class="tbc">horaire à confirmer</span></dd>
+      </dl>
+    </div>
+  </section>
+
+  <section id="lieux"><div class="contenu">
+<h2>Les lieux du mariage</h2><div class="two-cards">
+<article class="info-card"><h3>La mairie</h3><p>Neuville-sur-Brenne, Indre-et-Loire.<br>Rendez-vous à 14 h le samedi.</p><a href="https://www.google.com/maps/search/?api=1&amp;query=Mairie+Neuville-sur-Brenne" target="_blank" rel="noopener noreferrer">Voir sur Google Maps</a></article>
+<article class="info-card"><h3>La réception</h3><p>Adresse exacte et informations de stationnement à venir.</p></article></div>
+</div></section>
+  <section id="logement">
+    <div class="contenu">
+      <h2>Où dormir&nbsp;?</h2>
+      <p>Nous ne pouvons pas héberger tout le monde, alors il faudra réserver de votre côté. Les chambres d'hôtes, gîtes et locations ne manquent pas dans le coin, mais c'est l'été&nbsp;: mieux vaut s'y prendre tôt.</p>
+      <p>Neuville-sur-Brenne et les villes voisines sont de bons points de chute. Ces liens ouvrent une recherche Airbnb pour la nuit du 24 au 25 juillet.</p>
+      <ul class="villes" id="villes"></ul>
+      <p class="note">Vous arrivez la veille ou vous repartez le lundi&nbsp;? Modifiez simplement les dates sur Airbnb.</p>
+    </div>
+  </section>
+
+  <section id="repondre">
+    <div class="contenu form-wrap">
+      <h2>Vous venez&nbsp;?</h2>
+      <p>Un seul formulaire par foyer&nbsp;: ajoutez chaque personne (couple, enfants) avec le bouton en bas de la liste. La date limite sera précisée prochainement.</p>
+      <p class="note">Vous pourrez changer d'avis : renvoyez le formulaire avec le même code de foyer, la dernière réponse remplacera la précédente.</p>
+
+      <p class="form-intro" id="form-config">Le questionnaire est en préparation. Vous pouvez découvrir sa présentation, mais aucune réponse ne sera enregistrée avant son activation.</p>
+      <noscript><p><strong>Ce formulaire a besoin de JavaScript. Écrivez-nous directement pour répondre.</strong></p></noscript>
+
+      <form id="formulaire" novalidate>
+        <div class="bloc">
+          <div class="duo">
+            <label>Votre adresse mail
+              <input type="email" name="email" autocomplete="email" required>
+              <span class="aide">Pour la confirmation et les nouvelles.</span>
+            </label>
+            <label>Téléphone <span class="aide">(facultatif)</span>
+              <input type="tel" name="telephone" autocomplete="tel">
+            </label>
+          </div>
+        </div>
+
+        <div id="personnes" class="bloc"></div>
+        <div><button type="button" class="btn btn-second" id="ajouter">+ Ajouter une personne</button></div>
+
+        <fieldset class="bloc" id="bloc-logement">
+          <legend>Où dormirez-vous&nbsp;?</legend>
+          <div class="options colonne">
+            <label class="choix"><input type="radio" name="logement" value="trouve"> J'ai déjà trouvé (ou je m'en occupe)</label>
+            <label class="choix"><input type="radio" name="logement" value="cherche"> Je cherche encore</label>
+          </div>
+        </fieldset>
+
+        <label>Un mot, une question, un covoiturage à proposer&nbsp;?
+          <textarea name="message"></textarea>
+        </label>
+
+        <label id="bloc-code" hidden>Code de votre foyer
+          <input type="text" name="code" autocomplete="off">
+          <span class="aide">Nous vous le communiquerons personnellement.</span>
+        </label>
+        <div class="piege" aria-hidden="true"><label>Ne pas remplir <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+
+        <p class="note">Vos réponses sont réservées à l’organisation du mariage. Lisez notre <a href="confidentialite.html">notice de confidentialité</a>. Pour les allergies, ne communiquez que les informations nécessaires et avec l’accord de la personne concernée ou de son représentant légal.</p>
+        <div>
+          <button type="submit" class="btn" id="envoyer">Envoyer notre réponse</button>
+          <p class="statut" id="statut" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+
+      <div id="merci" class="merci" hidden>
+        <h3>Merci, c'est bien reçu&nbsp;!</h3>
+        <p>Votre réponse a été enregistrée. Pour la modifier, utilisez le même code de foyer.</p>
+        <p>À très vite dans les champs.</p>
+      </div>
+    </div>
+  </section>
+<section id="faq" class="faq"><div class="contenu"><h2>Les petites questions</h2>
+<details><summary>Tout le monde est-il invité au repas ?</summary><p>Oui, bien sûr ! Indiquez-nous simplement si vous serez présents.</p></details>
+<details><summary>Comment modifier ma réponse ?</summary><p>Utilisez le même code de foyer, ou écrivez-nous si vous l'avez perdu.</p></details>
+<details><summary>Que faire si j'ai une allergie ou un régime particulier ?</summary><p>Vous pouvez l'indiquer pour chaque invité, ou nous contacter en privé.</p></details>
+<details><summary>Je cherche un logement, où regarder ?</summary><p>Consultez la rubrique <a href="#logement">Où dormir ?</a>.</p></details>
+</div></section>
+</main>
+
+<footer>
+  <div class="contenu">
+    <p class="footer-brand">Samuel &amp; Nathalie</p><p>24 juillet 2027</p><p>Une question ? <a href="contact.html">Contactez-nous</a></p><div class="footer-links"><a href="contact.html">Contact</a><a href="confidentialite.html">Confidentialité</a><a href="mentions-legales.html">Mentions légales</a></div>
+  </div>
+</footer>
+
+<script>
+/* =====================  À MODIFIER ICI  ===================== */
+const CONFIG = {
+  // URL de l'application web Google Apps Script (voir Code.gs)
+  endpoint: "COLLE_ICI_L_URL_DE_L_APPLICATION_WEB",
+  limite: "à confirmer",
+  contact: "snbg27@gmail.com",                 // ex. "samuel-et-nathalie@exemple.fr"
+  nuitDebut: "2027-07-24",     // pour les liens Airbnb
+  nuitFin: "2027-07-25",
+  villes: [
+    { nom: "Neuville-sur-Brenne", slug: "Neuville-sur-Brenne--France" },
+    { nom: "Tours",               slug: "Tours--France" },
+    { nom: "Amboise",             slug: "Amboise--France" },
+    { nom: "Blois",               slug: "Blois--France" }
+  ]
+};
+const MOMENTS = [
+  { id: "ceremonie", label: "Cérémonie à la mairie" },
+  { id: "vin",       label: "Vin d'honneur" },
+  { id: "diner",     label: "Dîner" },
+  { id: "brunch",    label: "Brunch du dimanche" }
+];
+/* ============================================================ */
+
+/* Réglages lus dans le lien reçu par mail :
+   ?c=CODE          code d'invitation
+   ?g=proches       masque la question du logement (invités hébergés chez nous)
+   ?m=vin,diner     limite les temps forts proposés (ids ci-dessus) */
+const params = new URLSearchParams(location.search);
+const codeUrl = "";
+const groupe = params.get("g") || "";
+const filtre = null;
+const moments = MOMENTS.filter(m => !filtre || filtre.includes(m.id));
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+
+/* ---------- Textes configurables ---------- */
+$$("[data-limite]").forEach(el => el.textContent = CONFIG.limite);
+if (CONFIG.contact) $$("[data-contact]").forEach(el => { el.innerHTML = ""; const a = document.createElement("a"); a.href = "mailto:" + CONFIG.contact; a.textContent = CONFIG.contact; el.appendChild(a); });
+
+/* ---------- Liens Airbnb ---------- */
+$("#villes").innerHTML = CONFIG.villes.map(v => {
+  const url = `https://www.airbnb.fr/s/${v.slug}/homes?checkin=${CONFIG.nuitDebut}&checkout=${CONFIG.nuitFin}&adults=2`;
+  return `<li><a href="${url}" target="_blank" rel="noopener">${v.nom}</a></li>`;
+}).join("");
+
+/* ---------- Prairie de fleurs des champs ---------- */
+(function prairie() {
+  const svg = $("#meadow"); if(!svg) return; const NS = "http://www.w3.org/2000/svg", W = 1200, H = 260;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  let graine = 11; const alea = () => (graine = (graine * 16807) % 2147483647) / 2147483647;
+  const el = (nom, attrs, parent) => { const n = document.createElementNS(NS, nom); for (const k in attrs) n.setAttribute(k, attrs[k]); if (parent) parent.appendChild(n); return n; };
+
+  const herbes = el("g", { fill: "none", stroke: "#9CC394", "stroke-width": 2.2, "stroke-linecap": "round" }, svg);
+  for (let i = 0; i < 70; i++) {
+    const x = alea() * W, h = 30 + alea() * 70, pente = (alea() - .5) * 50;
+    el("path", { d: `M${x},${H} Q${x + pente * .2},${H - h * .6} ${x + pente},${H - h}` }, herbes);
+  }
+
+  const especes = [
+    { n: 12, rx: 2.6, ry: 10, r: 5,   petale: "#FFFFFF", bord: "#D9D2EA", coeur: "#F5DC86" }, // marguerite
+    { n: 5,  rx: 8.5, ry: 9,  r: 4,   petale: "#F2A7A0", bord: "#E9877E", coeur: "#5B4A5E" }, // coquelicot
+    { n: 10, rx: 2.8, ry: 8,  r: 3.5, petale: "#A8C4EE", bord: "#7E9BD1", coeur: "#4B6FB5" }  // bleuet
+  ];
+  const nb = 24;
+  for (let i = 0; i < nb; i++) {
+    const x = (i + .5) * (W / nb) + (alea() - .5) * 34;
+    const h = 80 + alea() * 130, pente = (alea() - .5) * 46;
+    const e = especes[Math.floor(alea() * especes.length)];
+    const taille = .85 + alea() * .7;
+    const g = el("g", { class: "tige", style: `animation-delay:${(-alea() * 7).toFixed(2)}s;animation-duration:${(6 + alea() * 3).toFixed(1)}s` }, svg);
+    el("path", { d: `M${x},${H} Q${x + pente * .15},${H - h * .55} ${x + pente},${H - h}`, fill: "none", stroke: "#7FAE78", "stroke-width": 3, "stroke-linecap": "round" }, g);
+    el("ellipse", { cx: x + pente * .12, cy: H - h * .35, rx: 4, ry: 12, fill: "#8DBA85", transform: `rotate(${pente > 0 ? -50 : 50} ${x + pente * .12} ${H - h * .35})` }, g);
+    const tete = el("g", { transform: `translate(${x + pente} ${H - h}) scale(${taille})` }, g);
+    for (let k = 0; k < e.n; k++) {
+      el("ellipse", { cx: 0, cy: -(e.ry + e.r * .55), rx: e.rx, ry: e.ry, fill: e.petale, stroke: e.bord, "stroke-width": .7, transform: `rotate(${(k * 360 / e.n).toFixed(1)})` }, tete);
+    }
+    el("circle", { r: e.r, fill: e.coeur }, tete);
+  }
+  el("rect", { x: 0, y: H - 10, width: W, height: 12, fill: "#F5F3FB" }, svg);
+})();
+
+/* ---------- Personnes ---------- */
+const TEINTES = ["#e6b3cb", "#ffba80", "#F5DC86", "#F2A7A0"];
+const conteneur = $("#personnes");
+let compteur = 0;
+
+function ajouterPersonne() {
+  compteur++;
+  const n = compteur;
+  const carte = document.createElement("div");
+  carte.className = "personne";
+  carte.setAttribute("role", "group");
+  carte.setAttribute("aria-labelledby", `titre-${n}`);
+  carte.style.setProperty("--teinte", TEINTES[(n - 1) % TEINTES.length]);
+  carte.innerHTML = `
+    <div class="personne-entete">
+      <h3 id="titre-${n}">Personne</h3>
+      ${n > 1 ? '<button type="button" class="lien retirer">Retirer</button>' : ""}
+    </div>
+    <div class="duo">
+      <label>Prénom <input type="text" name="prenom" autocomplete="off" required></label>
+      <label>Nom <input type="text" name="nom" autocomplete="off" required></label>
+    </div>
+    <label class="choix"><input type="checkbox" name="enfant"> Enfant (moins de 18 ans)</label>
+    <fieldset>
+      <legend>Sera-t-elle des nôtres&nbsp;?</legend>
+      <div class="options">
+        <label class="choix"><input type="radio" name="presence-${n}" value="oui" required> Oui, avec plaisir</label>
+        <label class="choix"><input type="radio" name="presence-${n}" value="peut-etre"> Je ne sais pas encore</label>
+        <label class="choix"><input type="radio" name="presence-${n}" value="non"> Non, désolé·e</label>
+      </div>
+    </fieldset>
+    <fieldset class="moments" hidden>
+      <legend>Pour quels moments&nbsp;?</legend>
+      <div class="options">
+        ${moments.map(m => `<label class="choix"><input type="checkbox" name="moment" value="${m.id}"> ${m.label}</label>`).join("")}
+      </div>
+    </fieldset>
+    <label>Allergies ou régime alimentaire <span class="aide">(facultatif)</span>
+      <input type="text" name="allergies" autocomplete="off" placeholder="Végétarien, sans gluten, allergie aux arachides…">
+    </label><label class="choix consent"><input type="checkbox" name="allergiesConsent"> J’accepte de communiquer volontairement cette information alimentaire pour l’organisation du repas.</label>`;
+  conteneur.appendChild(carte);
+  majTitres();
+  return carte;
+}
+
+function majTitres() {
+  $$(".personne", conteneur).forEach((c, i) => {
+    const prenom = $('[name="prenom"]', c).value.trim();
+    $("h3", c).textContent = prenom || `Personne ${i + 1}`;
+  });
+}
+
+conteneur.addEventListener("input", e => {
+  const carte = e.target.closest(".personne");
+  if (!carte) return;
+  if (e.target.name === "prenom") majTitres();
+  if (e.target.name === "moment") carte.dataset.touche = "1";
+});
+
+conteneur.addEventListener("change", e => {
+  const carte = e.target.closest(".personne");
+  if (!carte) return;
+
+  if (e.target.name.startsWith("presence-")) {
+    const bloc = $(".moments", carte);
+    const absent = e.target.value === "non";
+    bloc.hidden = absent;
+    if (!absent && !carte.dataset.touche) $$('[name="moment"]', carte).forEach(c => c.checked = true);
+  }
+});
+
+conteneur.addEventListener("click", e => {
+  if (e.target.classList.contains("retirer")) {
+    e.target.closest(".personne").remove();
+    majTitres();
+  }
+});
+
+$("#ajouter").addEventListener("click", () => {
+  if($$(".personne",conteneur).length>=12)return;
+  const carte = ajouterPersonne();
+  $('[name="prenom"]', carte).focus();
+});
+
+/* ---------- Logement et code ---------- */
+if (groupe === "proches") $("#bloc-logement").hidden = true;
+const champCode = $('[name="code"]');
+if (codeUrl) champCode.value = codeUrl; else $("#bloc-code").hidden = false;
+
+ajouterPersonne();
+
+/* ---------- Envoi ---------- */
+const form = $("#formulaire"), statut = $("#statut"), bouton = $("#envoyer");
+if(!CONFIG.endpoint.startsWith("COLLE_ICI")) $("#form-config").hidden=true;
+const dire = (texte, erreur) => { statut.textContent = texte; statut.classList.toggle("erreur", !!erreur); };
+
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  dire("");
+  if(CONFIG.endpoint.startsWith("COLLE_ICI")){dire("Le questionnaire n’est pas encore ouvert. Aucune donnée n’a été transmise.", true);return;}
+
+  const cartes = $$(".personne", conteneur);
+  if(cartes.length>12){dire("12 personnes maximum par foyer. Contactez-nous pour un groupe plus grand.",true);return;}
+  for (const c of cartes) {
+    const presence = $(`input[name^="presence-"]:checked`, c);
+    if($('[name="allergies"]',c).value.trim()&&!$('[name="allergiesConsent"]',c).checked){dire("Merci de confirmer l’accord pour les informations alimentaires, ou de retirer ce renseignement.",true);return;}
+    const champs = $$("input[required]", c);
+    const manquant = champs.find(i => i.type === "radio" ? false : !i.value.trim());
+    if (manquant || !presence) {
+      dire("Il manque une information : prénom, nom ou présence.", true);
+      (manquant || $(`input[name^="presence-"]`, c)).focus();
+      return;
+    }
+    if (presence.value !== "non" && moments.length && !$$('[name="moment"]:checked', c).length) {
+      dire("Cochez au moins un moment pour chaque personne qui vient.", true);
+      $('[name="moment"]', c).focus();
+      return;
+    }
+  }
+  const email = form.email.value.trim();
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { dire("Cette adresse mail ne semble pas valide.", true); form.email.focus(); return; }
+  if (!champCode.value.trim()) { dire("Votre code de foyer est nécessaire. Contactez-nous si besoin.", true); champCode.focus(); return; }
+
+  const logementChoisi = $('[name="logement"]:checked');
+  const donnees = {
+    code: champCode.value.trim(),
+    website: form.website.value,
+    email,
+    telephone: form.telephone.value.trim(),
+    logement: groupe === "proches" ? "chez_maries" : (logementChoisi ? logementChoisi.value : ""),
+    message: form.message.value.trim(),
+    personnes: cartes.map(c => {
+      const presence = $(`input[name^="presence-"]:checked`, c).value;
+      return {
+        prenom: $('[name="prenom"]', c).value.trim(),
+        nom: $('[name="nom"]', c).value.trim(),
+        naissance: "",
+        enfant: $('[name="enfant"]', c).checked,
+        presence,
+        moments: presence === "non" ? [] : $$('[name="moment"]:checked', c).map(i => i.value),
+        allergies: presence === "non" ? "" : $('[name="allergies"]', c).value.trim(), allergiesConsent: $('[name="allergiesConsent"]', c).checked
+      };
+    })
+  };
+
+  if (CONFIG.endpoint.startsWith("COLLE_ICI")) { dire("Le formulaire n'est pas encore relié au Google Sheet (voir CONFIG.endpoint).", true); return; }
+
+  bouton.disabled = true;
+  dire("Envoi en cours…");
+  try {
+    // Pas d'en-tête personnalisé : la requête reste « simple » et évite un contrôle CORS préalable.
+    const res = await fetch(CONFIG.endpoint, { method: "POST", body: JSON.stringify(donnees) });
+    const rep = await res.json();
+    if (rep.ok) {
+      form.hidden = true;
+      $("#merci").hidden = false;
+      $("#merci").scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+    if (rep.erreur === "code") dire("Ce code de foyer n’est pas valide. Contactez-nous si besoin.", true);
+    else if (rep.erreur === "email") dire("Cette adresse mail ne semble pas valide.", true);
+    else dire("Nous n'avons pas pu enregistrer la réponse. Vérifiez les champs et réessayez.", true);
+  } catch (err) {
+    dire("Impossible de confirmer l'envoi. Vérifiez votre connexion et réessayez, ou écrivez-nous directement.", true);
+  } finally {
+    bouton.disabled = false;
+  }
+});
+/* Lancement de l’introduction, sans révéler le jeu sur l’écran d’accueil. */
+const filmFrame = $("#film-frame"), closeGame=$("#close-game");
+const previewMarkup=filmFrame.innerHTML;
+function mountPreview(){filmFrame.innerHTML=previewMarkup;closeGame.hidden=true;$("#play-intro").addEventListener("click",startIntro);}
+function startIntro(){filmFrame.replaceChildren();let iframe=document.createElement("iframe");iframe.className="game-live";iframe.src="jeu.html?intro=1";iframe.title="Notre introduction interactive";iframe.allowFullscreen=true;filmFrame.append(iframe);closeGame.hidden=false;iframe.addEventListener("load",()=>iframe.focus(),{once:true});}
+$("#play-intro").addEventListener("click",startIntro);closeGame.addEventListener("click",mountPreview);
+function countdown(){let left=Math.max(0,Math.floor((new Date("2027-07-24T14:00:00+02:00").getTime()-Date.now())/1000));for(const [id,n] of [["days",Math.floor(left/86400)],["hours",Math.floor(left%86400/3600)],["mins",Math.floor(left%3600/60)],["secs",left%60]])document.getElementById(id).textContent=String(n).padStart(2,"0");}countdown();setInterval(countdown,1000);
+</script>
+</body>
+</html>
