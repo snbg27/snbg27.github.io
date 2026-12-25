@@ -319,13 +319,13 @@
   </section>
 <section id="souvenirs"><div class="contenu">
 <h2>Des moments à partager</h2>
-<div class="souvenir-auth"><h3>Votre foyer</h3><p class="note">Identifiez-vous une seule fois pour proposer une chanson et, dès le jour J, signer le livre d’or ou envoyer vos photos et vidéos, avec le code reçu par e-mail après votre réponse.</p>
-<form id="souvenir-auth"><div class="duo"><label>Votre adresse e-mail<input name="email" type="email" required autocomplete="email"></label><label>Votre code de foyer<input name="code" type="password" required autocomplete="off"></label></div><div><button class="btn btn-second" type="submit">Retrouver les membres de mon foyer</button> <button class="lien" type="button" id="souvenir-deconnexion" hidden>Se déconnecter</button></div><p class="statut" role="status" aria-live="polite"></p></form></div>
+<div class="souvenir-auth"><h3>Votre espace invité</h3><p class="note">Identifiez-vous une seule fois pour proposer une chanson et, dès le jour J, signer le livre d’or ou envoyer vos photos et vidéos, avec le code reçu par e-mail après votre réponse.</p>
+<form id="souvenir-auth"><div class="duo"><label>Votre adresse e-mail<input name="email" type="email" required autocomplete="email"></label><label>Votre code de foyer<input name="code" type="password" required autocomplete="off"></label></div><div><button class="btn btn-second" type="submit">Me connecter</button> <button class="lien" type="button" id="souvenir-deconnexion" hidden>Se déconnecter</button></div><p class="statut" role="status" aria-live="polite"></p></form></div>
 <div class="souvenirs-grid">
   <article class="souvenir-card"><h3>Une chanson pour la soirée</h3><p>Quel morceau vous ferait courir sur la piste de danse ? Une chanson par personne inscrite : chacun peut choisir la sienne !</p>
     <form id="music-form"><label>Qui propose cette chanson ?<select name="personne" required disabled><option value="">Identifiez d’abord votre foyer</option></select></label><label>Chanson <input name="titre" type="text" maxlength="160" required placeholder="Titre"></label><label>Artiste <input name="artiste" type="text" maxlength="120" placeholder="Artiste ou groupe"></label><div class="piege" aria-hidden="true"><label>Ne pas remplir<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div><p class="privacy-note">Si vous proposez un nouveau titre pour la même personne, il remplacera sa précédente suggestion.</p><button class="btn" type="submit">Proposer une chanson</button><p class="statut" role="status" aria-live="polite"></p></form>
   </article>
-  <article class="souvenir-card ferme" data-jour-j><h3>Notre livre d’or</h3><p>Un souvenir, une anecdote, un petit mot pour nous ? Laissez une trace de votre passage.</p>
+  <article class="souvenir-card ferme" data-jour-j><h3>Notre livre d’or</h3><p>Un mot doux, une anecdote, un souvenir partagé… Écrivez-nous quelques mots que nous aurons plaisir à relire longtemps après cette belle journée.</p>
     <p class="attente-souvenir">Bientôt disponible — patience, il faut attendre le jour J !</p><form id="guestbook-form"><label>Qui signe le livre d’or ?<select name="personne" required disabled><option value="">Identifiez d’abord votre foyer</option></select></label><label>Votre message<textarea name="message" maxlength="1500" rows="4" required placeholder="À vos mots…"></textarea></label><div class="piege" aria-hidden="true"><label>Ne pas remplir<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div><p class="privacy-note">Votre message sera lu par les mariés, sans publication automatique.</p><button class="btn" type="submit">Déposer mon petit mot</button><p class="statut" role="status" aria-live="polite"></p></form>
   </article>
   <article class="souvenir-card photo-card ferme" data-jour-j><h3>Partagez vos plus belles photos</h3><p>Vos photos seront déposées dans notre espace privé. Seuls les mariés pourront les consulter et les sélectionner. Aucune galerie publique pour le moment.</p><p class="photo-quota"><strong>15 photos maximum par personne.</strong><br>Choisissez vos plus beaux souvenirs : privilégiez la qualité à la quantité !</p>
@@ -337,7 +337,7 @@
       <button class="btn" type="submit">Envoyer mes photos</button><p class="statut" role="status" aria-live="polite"></p>
     </form>
   </article>
-  <article class="souvenir-card photo-card video-card ferme" data-jour-j><h3>Vos petits moments en vidéo</h3><p>Un moment drôle, une danse, un souvenir pris sur le vif ? Envoyez-nous vos courts clips en privé.</p><p class="photo-quota"><strong>2 vidéos maximum par foyer.</strong> 30 Mo maximum par vidéo (MP4 ou MOV). Une vidéo par envoi.</p><p class="attente-souvenir">Bientôt disponible — patience, il faut attendre le jour J !</p>
+  <article class="souvenir-card photo-card video-card ferme" data-jour-j><h3>Vos petits moments en vidéo</h3><p>Un moment drôle, une danse, un souvenir pris sur le vif ? Envoyez-nous vos vidéos souvenirs en privé.</p><p class="photo-quota"><strong>5 vidéos maximum par foyer.</strong> 100 Mo maximum par vidéo (MP4 ou MOV). Une vidéo par envoi.</p><p class="attente-souvenir">Bientôt disponible — patience, il faut attendre le jour J !</p>
   <form id="video-form"><label>Qui nous envoie la vidéo ?<select name="personne" required disabled><option value="">Identifiez d’abord votre foyer</option></select></label><label>Choisir une vidéo<input name="photos" type="file" accept=".mp4,.mov,video/mp4,video/quicktime" required></label><label class="choix consent"><input type="checkbox" name="accord" required> Je suis autorisé·e à transmettre cette vidéo aux mariés ; je respecte l’accord des personnes identifiables (ou de leur représentant légal).</label><div class="piege" aria-hidden="true"><label>Ne pas remplir<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div><p class="privacy-note">Les vidéos restent privées, sans publication automatique. <a href="confidentialite.html">Confidentialité</a></p><button class="btn" type="submit">Envoyer ma vidéo</button><p class="statut" role="status" aria-live="polite"></p></form></article>
 </div></div></section>
 <section id="faq" class="faq"><div class="contenu"><h2>Les petites questions</h2>
@@ -608,7 +608,7 @@ const ouvertureSouvenirs=Date.parse("2027-07-24T00:00:00+02:00");
 const ouverts=()=>Date.now()>=ouvertureSouvenirs;
 function actualiserSouvenirs(){document.querySelectorAll("[data-jour-j]").forEach(card=>card.classList.toggle("ferme",!ouverts()));}
 actualiserSouvenirs();setInterval(actualiserSouvenirs,60000);
-const erreursSouvenirs={bientot:"Patience, les souvenirs ouvriront le jour J !",personne:"Choisissez un membre autorisé de votre foyer.",code:"Adresse ou code invalide, ou foyer pas encore validé.",limite:"La limite de dépôts est atteinte. Réessayez plus tard ou contactez-nous.",format:"Format ou taille de fichier non accepté.",indisponible:"Ce service n’est pas encore ouvert.",invalide:"Vérifiez les informations et réessayez."};
+const erreursSouvenirs={session:"La session vidéo a expiré. Relancez l’envoi.",reessayer:"Transfert interrompu. Réessayez.",bientot:"Patience, les souvenirs ouvriront le jour J !",personne:"Choisissez un membre autorisé de votre foyer.",code:"Adresse ou code invalide, ou foyer pas encore validé.",limite:"La limite de dépôts est atteinte. Réessayez plus tard ou contactez-nous.",format:"Format ou taille de fichier non accepté.",indisponible:"Ce service n’est pas encore ouvert.",invalide:"Vérifiez les informations et réessayez."};
 const authForm=$("#souvenir-auth"),authDeconnexion=$("#souvenir-deconnexion");
 const musicSelect=$("#music-form select"),photoSelect=$("#photo-form select"),videoSelect=$("#video-form select"),guestSelect=$("#guestbook-form select");
 const selectsSouvenir=[[musicSelect,"music"],[photoSelect,"photo"],[videoSelect,"video"],[guestSelect,"guestbook"]];
@@ -631,7 +631,7 @@ authForm.addEventListener("submit",async e=>{
   if(generation!==authGeneration)return;
   if(!rep.ok){souvenirStatut(authForm,"Impossible de retrouver ce foyer. Vérifiez votre adresse et votre code.",true);return;}
   identiteSouvenir={email,code};authDeconnexion.hidden=false;for(const [select,genre] of selectsSouvenir)optionsSouvenir(select,rep.membres.filter(p=>p[genre]),genre);
-  souvenirStatut(authForm,"Foyer retrouvé ! Choisissez votre prénom dans le formulaire.");
+  souvenirStatut(authForm,"Vous êtes connecté ! Choisissez votre prénom pour participer.");
  }catch(e){if(generation===authGeneration)souvenirStatut(authForm,"Impossible de joindre le service.",true);}
  finally{btn.disabled=false;}
 });
@@ -652,21 +652,46 @@ for(const [id,action] of [["music-form","music"],["guestbook-form","guestbook"]]
  });
 }
 function fichierBase64(file){return new Promise((resolve,reject)=>{let r=new FileReader();r.onload=()=>resolve(String(r.result).split(",")[1]);r.onerror=reject;r.readAsDataURL(file);});}
-for(const [id,action,maxFiles,maxMo] of [["photo-form","photo",5,20],["video-form","video",1,30]]){
+async function envoyerVideo(file,ident,personne,f){
+ const upload=nouvelId(),base={...ident,personne,upload,accord:true,website:f.elements.website.value};
+ async function requete(body){
+   let last;
+   for(let i=0;i<3;i++){
+     try{last=await envoyer({...base,...body});if(last.ok||last.erreur!=="reessayer")return last;}catch(e){}
+     await new Promise(resolve=>setTimeout(resolve,1000*(i+1)));
+   }
+   return last||{ok:false,erreur:"reessayer"};
+ }
+ let rep=await requete({action:"videoStart",size:file.size,header:await fichierBase64(file.slice(0,128))});
+ if(!rep.ok||rep.done)return rep;
+ const chunkSize=rep.chunkSize;
+ if(!Number.isInteger(chunkSize)||chunkSize<1||chunkSize>4*1024*1024)return {ok:false,erreur:"format"};
+ let offset=rep.offset,retours=0;
+ while(!rep.done){
+   if(!Number.isInteger(offset)||offset<0||offset>file.size)return {ok:false,erreur:"format"};
+   souvenirStatut(f,"Envoi de la vidéo : "+Math.floor(offset*100/file.size)+" %… Gardez cette page ouverte.");
+   const chunk=await fichierBase64(file.slice(offset,offset+chunkSize));
+   rep=await requete({action:"videoChunk",offset,chunk});
+   if(!rep.ok||rep.done)return rep;
+   if(rep.offset<=offset){if(++retours>3)return {ok:false,erreur:"reessayer"};}else retours=0;
+   offset=rep.offset;
+ }
+ return rep;
+}
+for(const [id,action,maxFiles,maxMo] of [["photo-form","photo",5,20],["video-form","video",1,100]]){
  const f=document.getElementById(id);
  f.addEventListener("submit",async e=>{
  e.preventDefault();if(!ouverts()){souvenirStatut(f,"Patience, les dépôts ouvriront le jour J !",true);return;}
  if(!actif()){souvenirStatut(f,"Le dépôt de photos n’est pas encore ouvert.",true);return;}
  if(!identiteSouvenir||!f.elements.personne.value){souvenirStatut(f,"Identifiez votre foyer et choisissez qui envoie les photos.",true);return;}
  const ident=identiteSouvenir,personne=f.elements.personne.value,files=[...f.elements.photos.files];
- if(!files.length||files.length>maxFiles||files.some(p=>p.size>maxMo*1024*1024)){souvenirStatut(f,action==="photo"?"Choisissez 1 à 5 photos de 20 Mo maximum chacune.":"Choisissez une vidéo de 30 Mo maximum.",true);return;}
+ if(!files.length||files.length>maxFiles||files.some(p=>p.size>maxMo*1024*1024)){souvenirStatut(f,action==="photo"?"Choisissez 1 à 5 photos de 20 Mo maximum chacune.":"Choisissez une vidéo de 100 Mo maximum.",true);return;}
  if(!f.elements.accord.checked){souvenirStatut(f,"Merci de confirmer les autorisations de partage.",true);return;}
  const b=f.querySelector("button[type=submit]");b.disabled=true;let done=0;const media=action==="video"?"vidéo":"photo";
  try{
   for(const image of files){
    souvenirStatut(f,`Envoi de la ${media} ${done+1}/${files.length}…`);
-   const contenu=await fichierBase64(image);
-   const rep=await envoyer({action,...ident,personne,website:f.elements.website.value,accord:true,image:contenu});
+   const rep=action==="video"?await envoyerVideo(image,ident,personne,f):await envoyer({action,...ident,personne,website:f.elements.website.value,accord:true,image:await fichierBase64(image)});
    if(!rep.ok){souvenirStatut(f,`${done} ${media}(s) reçue(s). ${erreursSouvenirs[rep.erreur]||"Échec du dépôt."} Ne renvoyez que les fichiers manquants.`,true);return;}
    done++;
   }
