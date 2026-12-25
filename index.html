@@ -101,16 +101,16 @@
   .programme dd { margin: 0; padding-top: .2rem; }
   .programme dd strong { display: block; font-size: 1.15rem; }
 
-  .villes { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1.75rem 0 .75rem; padding: 0; list-style: none; }
-  .villes a {
-    display: inline-block; padding: .8rem 1.3rem; border-radius: 999px; font-weight: 700; text-decoration: none;
-    border: 2px solid var(--encre); color: var(--encre); transition: transform .15s;
-  }
-  .villes li:nth-child(4n+1) a { background: var(--sauge); }
-  .villes li:nth-child(4n+2) a { background: var(--bleuet); }
-  .villes li:nth-child(4n+3) a { background: var(--bouton-d-or); }
-  .villes li:nth-child(4n+4) a { background: var(--coquelicot); }
-  .villes a:hover { transform: translateY(-2px); }
+  .hebergement-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; margin:1.75rem 0 1rem; }
+  .hebergement-lien { display:flex; flex-direction:column; gap:.45rem; padding:1.2rem; border:1px solid var(--trait); border-radius:18px; text-decoration:none; color:var(--encre); background:#fff; transition:transform .15s,box-shadow .15s; }
+  .hebergement-lien:nth-child(1){background:#fcebf1;border-top:3px solid var(--fuchsia)}
+  .hebergement-lien:nth-child(2){background:#fff0df;border-top:3px solid var(--orange,#ec741f)}
+  .hebergement-lien:nth-child(3){background:#edf1e9;border-top:3px solid var(--sauge-fonce)}
+  .hebergement-lien strong{font-family:var(--titre);font-size:1.4rem;line-height:1.2;color:var(--encre)}
+  .hebergement-lien span{font-size:.92rem}
+  .hebergement-action{margin-top:auto;padding-top:.45rem;color:var(--fuchsia);font-weight:700}
+  .hebergement-lien:hover{transform:translateY(-2px);box-shadow:0 6px 20px #73452e13}
+  @media(max-width:720px){.hebergement-grid{grid-template-columns:1fr}}
   .note { color: var(--encre-douce); font-size: .98rem; }
 
   /* ---------- Formulaire ---------- */
@@ -160,7 +160,7 @@
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .tige { animation: none; }
-    .btn, .villes a { transition: none; }
+    .btn, .hebergement-lien { transition: none; }
   }
 
 /* Thème du faire-part : ivoire, rose Pink Peacock, orange et fleurs des champs. */
@@ -239,10 +239,19 @@
   <section id="logement">
     <div class="contenu">
       <h2>Où dormir&nbsp;?</h2>
-      <p>Nous ne pouvons pas héberger tout le monde, alors il faudra réserver de votre côté. Les chambres d'hôtes, gîtes et locations ne manquent pas dans le coin, mais c'est l'été&nbsp;: mieux vaut s'y prendre tôt.</p>
-      <p>Saint-Cyr-du-Gault, Neuville-sur-Brenne et les communes voisines sont de bons points de chute. Ces liens ouvrent une recherche Airbnb pour la nuit du 24 au 25 juillet.</p>
-      <ul class="villes" id="villes"></ul>
-      <p class="note">Vous arrivez la veille ou vous repartez le lundi&nbsp;? Modifiez simplement les dates sur Airbnb.</p>
+      <p>Pour profiter pleinement du week-end, nous vous conseillons de réserver votre hébergement à proximité du château de Saint-Cyr-du-Gault, idéalement dans un rayon d’environ 30 km. En plein été, mieux vaut s’y prendre tôt !</p>
+      <div class="hebergement-grid">
+        <a class="hebergement-lien" href="https://www.airbnb.fr/s/Saint-Cyr-du-Gault--France/homes?checkin=2027-07-24&amp;checkout=2027-07-25&amp;adults=2" target="_blank" rel="noopener noreferrer">
+          <strong>Airbnb</strong><span>Maisons et appartements</span><span class="hebergement-action">Rechercher des locations ↗</span>
+        </a>
+        <a class="hebergement-lien" href="https://www.booking.com/searchresults.fr.html?ss=Saint-Cyr-du-Gault%2C%20France&amp;checkin=2027-07-24&amp;checkout=2027-07-25&amp;group_adults=2&amp;no_rooms=1" target="_blank" rel="noopener noreferrer">
+          <strong>Booking.com</strong><span>Hôtels et autres hébergements</span><span class="hebergement-action">Rechercher un hébergement ↗</span>
+        </a>
+        <a class="hebergement-lien" href="https://www.gites-de-france.com/fr/search?adults=2&amp;distance=30&amp;nearme=1&amp;towns=51615" target="_blank" rel="noopener noreferrer">
+          <strong>Gîtes de France</strong><span>Gîtes et chambres d’hôtes</span><span class="hebergement-action">Découvrir les hébergements ↗</span>
+        </a>
+      </div>
+      <p class="note">Pour la nuit du samedi 24 au dimanche 25 juillet 2027, vérifiez les dates, le nombre de voyageurs et la distance jusqu’au château sur chaque site. Vous pouvez élargir ou affiner la recherche selon vos préférences.</p>
     </div>
   </section>
 
@@ -362,15 +371,7 @@ const CONFIG = {
   limite: "25 février 2027",
   annonce: "", // Laisser vide pour masquer le bandeau ; écrire ici une annonce si nécessaire.
   contact: "snbg27@gmail.com",                 // ex. "samuel-et-nathalie@exemple.fr"
-  nuitDebut: "2027-07-24",     // pour les liens Airbnb
-  nuitFin: "2027-07-25",
-  villes: [
-    { nom: "Saint-Cyr-du-Gault", slug: "Saint-Cyr-du-Gault--France" },
-    { nom: "Neuville-sur-Brenne", slug: "Neuville-sur-Brenne--France" },
-    { nom: "Tours",               slug: "Tours--France" },
-    { nom: "Amboise",             slug: "Amboise--France" },
-    { nom: "Blois",               slug: "Blois--France" }
-  ]
+
 };
 const MOMENTS = [
   { id: "ceremonie", label: "Cérémonie à la mairie" },
@@ -395,12 +396,6 @@ const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 if(CONFIG.annonce.trim()){$("#urgent-text").textContent=CONFIG.annonce;$("#urgent-banner").hidden=false;}
 $$("[data-limite]").forEach(el => el.textContent = CONFIG.limite);
 if (CONFIG.contact) $$("[data-contact]").forEach(el => { el.innerHTML = ""; const a = document.createElement("a"); a.href = "mailto:" + CONFIG.contact; a.textContent = CONFIG.contact; el.appendChild(a); });
-
-/* ---------- Liens Airbnb ---------- */
-$("#villes").innerHTML = CONFIG.villes.map(v => {
-  const url = `https://www.airbnb.fr/s/${v.slug}/homes?checkin=${CONFIG.nuitDebut}&checkout=${CONFIG.nuitFin}&adults=2`;
-  return `<li><a href="${url}" target="_blank" rel="noopener">${v.nom}</a></li>`;
-}).join("");
 
 /* ---------- Prairie de fleurs des champs ---------- */
 (function prairie() {
