@@ -197,20 +197,61 @@
   .souvenir-icon{display:inline-block;width:64px;height:64px;flex:0 0 64px;background-image:url("assets/souvenir-icons.png");background-size:200% 200%;background-repeat:no-repeat}
   .souvenir-icon.musique{background-position:0 0}.souvenir-icon.livre{background-position:100% 0}.souvenir-icon.photo{background-position:0 100%}.souvenir-icon.video{background-position:100% 100%}
   .souvenir-card.ferme .souvenir-icon{opacity:.68}
+
+/* V0.11 — le faire-part s’ouvre et devient le premier chapitre. */
+:root{--paper:#fffdf9;--ink:#40332d}
+body{background:#fbf7f1;color:var(--ink)}
+.site-nav{background:rgba(255,253,249,.95);z-index:20;transition:box-shadow .3s ease}
+.site-nav.is-scrolled{box-shadow:0 6px 24px #52423612}
+.nav-inner{gap:1rem}
+.monogram{font-family:Georgia,serif;letter-spacing:-.04em;font-size:clamp(1.15rem,2.1vw,1.8rem);white-space:nowrap;line-height:1.15;transition:opacity .4s,transform .4s}@media(min-width:721px) and (prefers-reduced-motion:no-preference){.motion-ready .site-nav:not(.is-scrolled):not(:focus-within) .monogram{opacity:0;transform:translateY(12px)}}
+.hero{position:relative;padding:clamp(24px,5vh,58px) 0 42px;min-height:calc(100svh - 76px);display:flex;flex-direction:column;justify-content:center;align-items:center;background:radial-gradient(ellipse at 50% 20%,#fffdfa 0,#f8e9e3 100%);overflow:hidden}
+.invite-scene{position:relative;width:min(92%,1120px);perspective:1500px;isolation:isolate}
+.hero .invite-card{position:relative;overflow:hidden;background:var(--paper);border:1px solid #e8ded6;border-radius:20px;box-shadow:0 24px 70px #6d4e3c20,0 2px 6px #6d4e3c10;z-index:2;animation:card-arrive 2.1s cubic-bezier(.15,.7,.2,1) both}
+.hero .invite-card>.contenu{padding:clamp(32px,6vh,68px) 8px 0;width:min(100% - 32px,68rem)}
+.hero h1{font-size:clamp(3rem,8vw,7.3rem);line-height:1.04;letter-spacing:-.045em;margin:.22em 0}
+.hero .intro-text{max-width:38ch}
+.hero .wedding-flowers{margin-top:12px;height:clamp(110px,18vw,220px);background-size:auto 226%;background-repeat:repeat-x}
+.invite-envelope{position:absolute;inset:0;pointer-events:none;z-index:3;animation:envelope-leave 2.1s ease both;transform-style:preserve-3d}
+.envelope-back,.envelope-front,.envelope-flap{position:absolute;inset:0;border-radius:18px}
+.envelope-back{background:#edd0cd;border:1px solid #e3c5c0;box-shadow:0 15px 40px #76534526}
+.envelope-front{background:linear-gradient(145deg,#fffdfa,#eee0d5);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);filter:drop-shadow(0 -1px 2px #ad928073)}
+.envelope-flap{background:linear-gradient(180deg,#f9eae7,#e9c9c5);clip-path:polygon(0 0,100% 0,50% 58%);transform-origin:top center;animation:flap-open 1s .18s cubic-bezier(.3,.6,.2,1) both}
+@keyframes flap-open{from{transform:rotateX(0deg)}to{transform:rotateX(165deg)}}
+@keyframes card-arrive{0%,28%{transform:translateY(34px) scale(.86);opacity:.2}70%{opacity:1}100%{transform:none;opacity:1}}
+@keyframes envelope-leave{0%,35%{opacity:1;transform:none}72%{opacity:.9;transform:translateY(60px) scale(.96)}100%{opacity:0;transform:translateY(120px) scale(.92);visibility:hidden}}
+.hero-next{display:grid;place-items:center;width:42px;height:42px;margin:18px auto 0;border-radius:50%;border:1px solid #d5beb7;background:#fff9f3;color:#b91c5d;text-decoration:none;font-size:1.4rem;transition:background .25s,transform .25s}
+.hero-next:hover{background:#fce5eb;transform:translateY(3px)}
+main section{padding-block:clamp(54px,8vw,112px) 0}
+main section>.contenu>h2,main section>.contenu>.center h2{font-size:clamp(2rem,4vw,3.8rem);letter-spacing:-.035em;line-height:1.12}
+#film .film-frame{border-radius:24px;box-shadow:0 20px 55px #4e37231c}
+.info-card,.souvenir-card,.quick-grid>a,.souvenir-auth{border-radius:20px;box-shadow:0 10px 32px #62462b0a;transition:box-shadow .25s,transform .25s,border-color .25s}
+.quick-grid>a:hover,.info-card:hover{transform:translateY(-3px);box-shadow:0 14px 36px #62462b17}
+.btn,.nav-rsvp,.film-cover .play-circle{transition:transform .18s ease,background .2s,box-shadow .2s}
+.btn:active,.nav-rsvp:active{transform:scale(.97)}
+.btn:hover{box-shadow:0 6px 18px #b91c5d25}
+.souvenirs-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.souvenirs-grid>.souvenir-card:first-child{grid-column:1/-1}
+.motion-ready .chapter-enter{animation:chapter-in .65s cubic-bezier(.18,.7,.25,1) both;animation-delay:var(--delay,0ms)}
+@keyframes chapter-in{from{opacity:.18;transform:translateY(24px)}to{opacity:1;transform:none}}
+@media(max-width:720px){.hero{min-height:0;padding:24px 0 28px}.invite-scene{width:94%}.hero .invite-card>.contenu{width:calc(100% - 30px);padding-top:32px}.hero h1{font-size:clamp(2.9rem,11vw,4.7rem)}.hero h1 .ligne-nathalie{display:block}.hero h1 .esperluette,.hero h1 .nom-nathalie{display:inline}.hero .wedding-flowers{height:clamp(100px,29vw,175px)}.nav-inner{gap:.15rem}.monogram{font-size:1.3rem}.souvenirs-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.hero .invite-card,.motion-ready .chapter-enter{animation:none!important;transform:none!important;opacity:1!important}.invite-envelope{display:none}.hero-next,.btn,.nav-rsvp,.info-card,.quick-grid>a{transition:none!important}}
+
 </style>
 </head>
 <body>
 
 <div id="urgent-banner" class="urgent-banner" role="status" hidden><p id="urgent-text"></p></div>
-<nav class="site-nav" aria-label="Navigation principale"><div class="contenu nav-inner"><a class="monogram" href="#accueil">S &amp; N</a><div class="nav-links"><a href="#film">Introduction</a><a href="#programme">Programme</a><a href="#lieux">Lieux</a><a href="#logement">Hébergement</a><a href="#souvenirs">Souvenirs</a><a href="#repondre" class="nav-rsvp">Répondre</a></div></div></nav>
+<nav class="site-nav" aria-label="Navigation principale"><div class="contenu nav-inner"><a class="monogram" href="#accueil"><span class="nom-samuel">Samuel</span> <span class="esperluette">&amp;</span> <span class="nom-nathalie">Nathalie</span></a><div class="nav-links"><a href="#film">Introduction</a><a href="#programme">Programme</a><a href="#lieux">Lieux</a><a href="#logement">Hébergement</a><a href="#souvenirs">Souvenirs</a><a href="#repondre" class="nav-rsvp">Répondre</a></div></div></nav>
 <header id="accueil" class="hero">
-<div class="contenu">
+<div class="invite-scene"><div class="invite-envelope" aria-hidden="true"><div class="envelope-back"></div><div class="envelope-flap"></div><div class="envelope-front"></div></div><div class="invite-card"><div class="contenu">
 <p class="kicker">Nous nous marions !</p>
 <h1><span class="nom-samuel">Samuel</span> <span class="ligne-nathalie"><span class="esperluette">&amp;</span> <span class="nom-nathalie">Nathalie</span></span></h1>
 <p class="quand">Samedi 24 juillet 2027 · Neuville-sur-Brenne</p>
-<p class="intro-text">C’est parti pour une journée inoubliable ! Entourés de ceux qui comptent le plus pour nous, nous avons tellement hâte de célébrer ce moment avec vous.</p>
+<p class="intro-text">C’est parti pour une journée pleine de rires, de surprises et de fête ! Nous avons tellement hâte de la partager avec vous.</p>
 <div class="countdown" id="countdown" aria-label="Compte à rebours avant le mariage"><div><b id="days">—</b><small>jours</small></div><div><b id="hours">—</b><small>heures</small></div><div><b id="mins">—</b><small>minutes</small></div><div><b id="secs">—</b><small>secondes</small></div></div>
-</div><div class="wedding-flowers" aria-hidden="true"></div>
+</div><div class="wedding-flowers" aria-hidden="true"></div></div></div>
+<a class="hero-next" href="#film" aria-label="Découvrir la suite">↓</a>
 </header>
 <main>
 <section id="film" class="film"><div class="contenu"><div class="center"><h2>Tout commence ici…</h2><p class="section-lead">Une petite surprise avant de découvrir la suite.</p></div>
@@ -294,6 +335,10 @@
               <input type="email" name="email" autocomplete="email" required>
               <span class="aide">Vérifiez bien votre adresse : votre récapitulatif et votre code personnel y seront envoyés.</span>
             </label>
+            <label id="email-repeat">Confirmer votre adresse e-mail
+              <input type="email" name="emailRepeat" autocomplete="off" required>
+              <span class="aide">Pour éviter une erreur de saisie.</span>
+            </label>
           </div>
         </div>
 
@@ -330,16 +375,13 @@
   </section>
 <section id="souvenirs"><div class="contenu">
 <h2>Des moments à partager</h2>
-<div class="souvenir-auth"><h3>Votre espace invité</h3><p class="note">Identifiez-vous une seule fois pour proposer une chanson et, dès le jour J, signer le livre d’or ou envoyer vos photos et vidéos, avec le code reçu par e-mail après votre réponse.</p>
+<div class="souvenir-auth"><h3>Votre espace invité</h3><p class="note">Identifiez-vous une seule fois pour proposer une chanson et, dès le jour J, envoyer vos photos et vidéos, avec le code reçu par e-mail après votre réponse.</p>
 <form id="souvenir-auth"><div class="duo"><label>Votre adresse e-mail<input name="email" type="email" required autocomplete="email"></label><label>Votre code de foyer<input name="code" type="password" required autocomplete="off" spellcheck="false" autocapitalize="off" maxlength="40"></label></div><div><button class="btn btn-second" type="submit">Me connecter</button> <button class="lien" type="button" id="souvenir-deconnexion" hidden>Se déconnecter</button></div><p class="statut" role="status" aria-live="polite"></p></form></div>
 <div class="souvenirs-grid">
   <article class="souvenir-card"><h3><span class="souvenir-icon musique" aria-hidden="true"></span>Une chanson pour la soirée</h3><p>Quel morceau vous ferait courir sur la piste de danse ? Une chanson par personne inscrite : chacun peut choisir la sienne !</p>
     <form id="music-form"><label>Qui propose cette chanson ?<select name="personne" required disabled><option value="">Identifiez d’abord votre foyer</option></select></label><label>Chanson <input name="titre" type="text" maxlength="160" required placeholder="Titre"></label><label>Artiste <input name="artiste" type="text" maxlength="120" placeholder="Artiste ou groupe"></label><div class="piege" aria-hidden="true"><label>Ne pas remplir<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div><p class="privacy-note">Si vous proposez un nouveau titre pour la même personne, il remplacera sa précédente suggestion.</p><button class="btn" type="submit">Proposer une chanson</button><p class="statut" role="status" aria-live="polite"></p></form>
   </article>
-  <article class="souvenir-card ferme" data-jour-j><h3><span class="souvenir-icon livre" aria-hidden="true"></span>Notre livre d’or</h3><p>Un mot doux, une anecdote, un souvenir partagé… Écrivez-nous quelques mots que nous aurons plaisir à relire longtemps après cette belle journée.</p>
-    <p class="attente-souvenir">Bientôt disponible — patience, il faut attendre le jour J !</p><form id="guestbook-form"><label>Qui signe le livre d’or ?<select name="personne" required disabled><option value="">Identifiez d’abord votre foyer</option></select></label><label>Votre message<textarea name="message" maxlength="1500" rows="4" required placeholder="À vos mots…"></textarea></label><div class="piege" aria-hidden="true"><label>Ne pas remplir<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div><p class="privacy-note">Votre message sera lu par les mariés, sans publication automatique.</p><button class="btn" type="submit">Déposer mon petit mot</button><p class="statut" role="status" aria-live="polite"></p></form>
-  </article>
-  <article class="souvenir-card photo-card ferme" data-jour-j><h3><span class="souvenir-icon photo" aria-hidden="true"></span>Partagez vos plus belles photos</h3><p>Vos photos seront déposées dans notre espace privé. Seuls les mariés pourront les consulter et les sélectionner. Aucune galerie publique pour le moment.</p><p class="photo-quota"><strong>15 photos maximum par personne.</strong><br>Choisissez vos plus beaux souvenirs : privilégiez la qualité plutôt que la quantité&nbsp;!</p>
+  <article class="souvenir-card photo-card ferme" data-jour-j><h3><span class="souvenir-icon photo" aria-hidden="true"></span>Partagez vos plus belles photos</h3><p>Vos photos seront déposées dans notre espace privé. Seuls les mariés pourront les consulter et les sélectionner. Aucune galerie publique pour le moment.</p><p class="photo-quota"><strong>30 photos maximum par foyer.</strong><br>Choisissez vos plus beaux souvenirs : privilégiez la qualité plutôt que la quantité&nbsp;!</p>
     <p class="attente-souvenir">Bientôt disponible — patience, il faut attendre le jour J !</p><form id="photo-form"><label>Qui nous envoie les photos ?<select name="personne" required disabled><option value="">Identifiez d’abord votre foyer</option></select></label>
       <label>Choisir des photos<input name="photos" type="file" accept=".jpg,.jpeg,.png,.webp,.heic,.heif,image/jpeg,image/png,image/webp,image/heic,image/heif" multiple required><span class="aide">Par envoi : 5 photos maximum, de 20 Mo chacune. Vous pouvez effectuer plusieurs envois.</span></label>
       <label class="choix consent"><input type="checkbox" name="accord" required> Je suis autorisé·e à transmettre ces photos aux mariés ; je respecte l’accord des personnes identifiables (ou de leur représentant légal).</label>
@@ -534,7 +576,7 @@ function resetPersonnes(){conteneur.replaceChildren();compteur=0;ajouterPersonne
 function changerMode(m){
   if(busy)return;mode=m;charge=false;requestId="";form.reset();form.hidden=false;$("#merci").hidden=true;form.elements.email.readOnly=false;champCode.readOnly=false;
   newBtn.setAttribute("aria-pressed",String(m==="new"));editBtn.setAttribute("aria-pressed",String(m==="edit"));
-  $("#bloc-code").hidden=m==="new";dataFields.hidden=m==="edit";loadBtn.hidden=false;resetPersonnes();dire("");dire("",false,loadStatus);
+  $("#email-repeat").hidden=m==="edit";form.elements.emailRepeat.required=m==="new";$("#bloc-code").hidden=m==="new";dataFields.hidden=m==="edit";loadBtn.hidden=false;resetPersonnes();dire("");dire("",false,loadStatus);
 }
 newBtn.onclick=()=>changerMode("new");editBtn.onclick=()=>changerMode("edit");changerMode("new");
 async function envoyer(d){
@@ -572,6 +614,7 @@ form.addEventListener("submit",async e=>{
   if(mode==="edit"&&!charge){dire("Retrouvez d’abord votre réponse.",true,loadStatus);return;}
   const email=form.elements.email.value.trim().toLowerCase();
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){dire("Vérifiez votre adresse e-mail.",true);return;}
+  if(mode==="new"&&email!==form.elements.emailRepeat.value.trim().toLowerCase()){dire("Les deux adresses e-mail doivent être identiques.",true);form.elements.emailRepeat.focus();return;}
   const cartes=$$(".personne",conteneur);if(!cartes.length||cartes.length>12){dire("Entre 1 et 12 personnes par foyer.",true);return;}
   for(const c of cartes){
     const presence=$(`input[name^="presence-"]:checked`,c);
@@ -608,8 +651,8 @@ function actualiserSouvenirs(){document.querySelectorAll("[data-jour-j]").forEac
 actualiserSouvenirs();setInterval(actualiserSouvenirs,60000);
 const erreursSouvenirs={session:"La session vidéo a expiré. Relancez l’envoi.",reessayer:"Transfert interrompu. Réessayez.",bientot:"Patience, les souvenirs ouvriront le jour J !",personne:"Choisissez un membre autorisé de votre foyer.",code:"Adresse ou code invalide, ou foyer pas encore validé.",limite:"La limite de dépôts est atteinte. Réessayez plus tard ou contactez-nous.",format:"Format ou taille de fichier non accepté.",indisponible:"Ce service n’est pas encore ouvert.",invalide:"Vérifiez les informations et réessayez."};
 const authForm=$("#souvenir-auth"),authDeconnexion=$("#souvenir-deconnexion");
-const musicSelect=$("#music-form select"),photoSelect=$("#photo-form select"),videoSelect=$("#video-form select"),guestSelect=$("#guestbook-form select");
-const selectsSouvenir=[[musicSelect,"music"],[photoSelect,"photo"],[videoSelect,"video"],[guestSelect,"guestbook"]];
+const musicSelect=$("#music-form select"),photoSelect=$("#photo-form select"),videoSelect=$("#video-form select");
+const selectsSouvenir=[[musicSelect,"music"],[photoSelect,"photo"],[videoSelect,"video"]];
 let identiteSouvenir=null,authGeneration=0;
 function optionsSouvenir(select,membres,genre){
  select.replaceChildren();let prompt=document.createElement("option");prompt.value="";prompt.textContent=membres.length?"Sélectionner un membre du foyer":"Aucun membre autorisé pour le moment";select.append(prompt);
@@ -633,11 +676,10 @@ authForm.addEventListener("submit",async e=>{
  }catch(e){if(generation===authGeneration)souvenirStatut(authForm,"Impossible de joindre le service.",true);}
  finally{btn.disabled=false;}
 });
-for(const [id,action] of [["music-form","music"],["guestbook-form","guestbook"]]){
+for(const [id,action] of [["music-form","music"]]){
  const f=document.getElementById(id);
  f.addEventListener("submit",async e=>{
   e.preventDefault();if(!actif()){souvenirStatut(f,"Ce service n’est pas encore ouvert.",true);return;}
-  if(action==="guestbook"&&!ouverts()){souvenirStatut(f,"Patience, le livre d’or ouvre le jour J !",true);return;}
   if(!identiteSouvenir||!f.elements.personne.value){souvenirStatut(f,"Identifiez votre foyer puis sélectionnez la personne.",true);return;}
   const ident=identiteSouvenir, b=f.querySelector("button[type=submit]");b.disabled=true;souvenirStatut(f,"Envoi en cours…");
   try{
@@ -645,7 +687,7 @@ for(const [id,action] of [["music-form","music"],["guestbook-form","guestbook"]]
    const rep=await envoyer({...data,action,...ident});
    if(!rep.ok){souvenirStatut(f,erreursSouvenirs[rep.erreur]||"Impossible d’enregistrer votre message.",true);return;}
    if(action==="music"){const option=[...musicSelect.options].find(x=>x.value===data.personne);if(identiteSouvenir===ident&&option)option.textContent=option.textContent.split(" — ")[0]+" — "+data.titre;}
-   f.reset();souvenirStatut(f,action==="music"?(rep.remplace?"Votre nouvelle suggestion remplace la précédente.":"Merci, votre suggestion a bien été reçue !"):"Merci pour votre petit mot !");
+   f.reset();souvenirStatut(f,rep.remplace?"Votre nouvelle suggestion remplace la précédente.":"Merci, votre suggestion a bien été reçue !");
   }catch(e){souvenirStatut(f,"Impossible de confirmer l’envoi. Réessayez plus tard.",true);}finally{b.disabled=false;}
  });
 }
@@ -704,6 +746,15 @@ function mountPreview(){filmFrame.innerHTML=previewMarkup;closeGame.hidden=true;
 function startIntro(){filmFrame.replaceChildren();let iframe=document.createElement("iframe");iframe.className="game-live";iframe.src="jeu.html?intro=1";iframe.title="Notre introduction interactive";iframe.allowFullscreen=true;filmFrame.append(iframe);closeGame.hidden=false;iframe.addEventListener("load",()=>iframe.focus(),{once:true});}
 $("#play-intro").addEventListener("click",startIntro);closeGame.addEventListener("click",mountPreview);
 function countdown(){let left=Math.max(0,Math.floor((new Date("2027-07-24T14:00:00+02:00").getTime()-Date.now())/1000));for(const [id,n] of [["days",Math.floor(left/86400)],["hours",Math.floor(left%86400/3600)],["mins",Math.floor(left%3600/60)],["secs",left%60]])document.getElementById(id).textContent=String(n).padStart(2,"0");}countdown();setInterval(countdown,1000);
+
+/* Chapitres : animation uniquement lorsqu'ils entrent à l'écran. */
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window){
+ document.documentElement.classList.add("motion-ready");
+ const observer=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting){entry.target.classList.add("chapter-enter");observer.unobserve(entry.target);}}},{threshold:0.08});
+ document.querySelectorAll("main section > .contenu > h2,main section > .contenu > .center, .info-card,.quick-grid > a,.souvenir-card,.souvenir-auth,.programme").forEach((el,i)=>{el.style.setProperty("--delay",((i%3)*65)+"ms");observer.observe(el);});
+}
+const navBar=document.querySelector(".site-nav");const navScroll=()=>navBar.classList.toggle("is-scrolled",scrollY>45);addEventListener("scroll",navScroll,{passive:true});navScroll();
+
 </script>
 </body>
 </html>
