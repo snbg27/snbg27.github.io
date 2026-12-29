@@ -369,6 +369,27 @@ footer{margin-top:0}
 @media(pointer:coarse){.souvenir-card.ferme::after{display:none}.souvenir-card.ferme::before{opacity:.3}}
 @media(prefers-reduced-motion:reduce){.palette-float i,.aurora-stage::before{animation:none}.assembly-card{filter:none!important}.sun-title .letter-glyph,.sun-card,.sun-art img{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}}
 
+
+/* V0.12.3 — le chemin des chapitres, dans la marge gauche. */
+.chapter-trail{--trail-step:clamp(25px,4.2vh,36px);position:fixed;left:8px;top:50%;transform:translateY(-50%);z-index:24;width:42px;padding:0;border-radius:22px;background:#fffdf9eb;box-shadow:0 6px 21px #61433816;border:1px solid #e8d8d0}
+.chapter-trail ol{list-style:none;padding:0;margin:0;position:relative}
+.chapter-trail li{margin:0;padding:0;height:var(--trail-step)}
+.chapter-trail a{height:100%;display:flex;align-items:center;text-decoration:none;position:relative;color:#584038;font-size:12px;font-weight:550;white-space:nowrap;line-height:1.15;border-radius:12px;outline-offset:1px}
+.trail-vine{position:absolute;inset:0 auto 0 0;width:42px;height:100%;overflow:visible;pointer-events:none}
+.trail-track{stroke:#d9c9b9;stroke-width:1.6;stroke-linecap:round}
+.trail-progress{stroke-width:2.4;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100}
+.trail-bud{position:absolute;left:var(--bud-x);top:50%;width:9px;height:9px;border-radius:50%;background:#fffaf6;border:1.5px solid #bba99b;transform:translate(-50%,-50%);transition:background .2s,border-color .2s,box-shadow .25s}
+.chapter-trail a.is-passed .trail-bud{background:#e46c18;border-color:#e46c18}
+.chapter-trail a[aria-current="location"] .trail-bud{background:#b81854;border:2px solid #fff9f4;width:12px;height:12px;box-shadow:0 -4px 0 -1px #e8a4b9,4px 0 0 -1px #e8a4b9,0 4px 0 -1px #e8a4b9,-4px 0 0 -1px #e8a4b9}
+.trail-label{position:absolute;left:45px;padding:6px 9px;border-radius:9px;background:#fffaf6;color:#60483e;border:1px solid #eadbd2;visibility:hidden;opacity:0;pointer-events:none;transition:opacity .15s}
+.chapter-trail a:hover .trail-label,.chapter-trail a:focus-visible .trail-label{visibility:visible;opacity:1;z-index:2}
+.chapter-trail a[aria-current="location"] .trail-label{font-weight:750;color:#a0174c}
+.chapter-trail a:focus-visible{outline:2px solid #b81854}
+@media(min-width:1420px){.chapter-trail{left:15px;width:144px;border-radius:18px;padding-right:6px}.trail-label{position:static;margin-left:37px;padding:5px 4px;border:0;background:none;visibility:visible;opacity:1}.chapter-trail a:hover{background:#fce7eb}.chapter-trail a[aria-current="location"]{background:#fae3e9}.chapter-trail a:hover .trail-label{color:#a0174c}}
+@media(max-width:1199px),(max-height:480px){.chapter-trail{display:none!important}}
+.motion-off .trail-progress{stroke-dashoffset:0!important;stroke:#b7778c}
+.motion-off .chapter-trail a,.motion-off .trail-label,.motion-off .trail-bud{transition:none!important}
+
 </style>
 </head>
 <body>
@@ -376,6 +397,24 @@ footer{margin-top:0}
 
 <div id="urgent-banner" class="urgent-banner" role="status" hidden><p id="urgent-text"></p></div>
 <nav class="site-nav" aria-label="Navigation principale"><div class="contenu nav-inner"><a class="monogram" href="#accueil"><span class="nom-samuel">Samuel</span> <span class="esperluette">&amp;</span> <span class="nom-nathalie">Nathalie</span></a><div class="nav-links"><a href="#film">Introduction</a><a href="#programme">Programme</a><a href="#lieux">Lieux</a><a href="#logement">Hébergement</a><a href="#souvenirs">Souvenirs</a><a href="#repondre" class="nav-rsvp">Répondre</a></div></div></nav>
+
+<nav id="chapter-trail" class="chapter-trail" aria-label="Navigation par chapitre" hidden>
+ <svg class="trail-vine" viewBox="0 0 42 360" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+  <defs><linearGradient id="trail-colors" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#B81854"/><stop offset="42%" stop-color="#E46C18"/><stop offset="70%" stop-color="#B7778C"/><stop offset="100%" stop-color="#657B60"/></linearGradient></defs>
+  <path class="trail-track" d="M 14 18 C 14 37 26 35 26 54 C 26 73 14 71 14 90 C 14 109 26 107 26 126 C 26 145 14 143 14 162 C 14 181 26 179 26 198 C 26 217 14 215 14 234 C 14 253 26 251 26 270 C 26 289 14 287 14 306 C 14 325 26 323 26 342" fill="none" vector-effect="non-scaling-stroke"/>
+  <path class="trail-progress" d="M 14 18 C 14 37 26 35 26 54 C 26 73 14 71 14 90 C 14 109 26 107 26 126 C 26 145 14 143 14 162 C 14 181 26 179 26 198 C 26 217 14 215 14 234 C 14 253 26 251 26 270 C 26 289 14 287 14 306 C 14 325 26 323 26 342" fill="none" pathLength="100" stroke="url(#trail-colors)" vector-effect="non-scaling-stroke"/>
+ </svg>
+ <ol><li><a href="#accueil" title="Faire-part" style="--bud-x:14px"><span class="trail-bud" aria-hidden="true"></span><span class="trail-label">Faire-part</span></a></li>
+<li><a href="#film" title="Introduction" style="--bud-x:26px"><span class="trail-bud" aria-hidden="true"></span><span class="trail-label">Introduction</span></a></li>
+<li><a href="#programme" title="Programme" style="--bud-x:14px"><span class="trail-bud" aria-hidden="true"></span><span class="trail-label">Programme</span></a></li>
+<li><a href="#lieux" title="Les lieux" style="--bud-x:26px"><span class="trail-bud" aria-hidden="true"></span><span class="trail-label">Les lieux</span></a></li>
+<li><a href="#logement" title="Où dormir ?" style="--bud-x:14px"><span class="trail-bud" aria-hidden="true"></span><span class="trail-label">Où dormir ?</span></a></li>
+<li><a href="#couleurs" title="Nos couleurs" style="--bud-x:26px"><span class="trail-bud" aria-hidden="true"></span><span class="trail-label">Nos couleurs</span></a></li>
+<li><a href="#conseils" title="Conseils" style="--bud-x:14px"><span class="trail-bud" aria-hidden="true"></span><span class="trail-label">Conseils</span></a></li>
+<li><a href="#repondre" title="Répondre" style="--bud-x:26px"><span class="trail-bud" aria-hidden="true"></span><span class="trail-label">Répondre</span></a></li>
+<li><a href="#souvenirs" title="Souvenirs" style="--bud-x:14px"><span class="trail-bud" aria-hidden="true"></span><span class="trail-label">Souvenirs</span></a></li>
+<li><a href="#faq" title="Questions" style="--bud-x:26px"><span class="trail-bud" aria-hidden="true"></span><span class="trail-label">Questions</span></a></li></ol>
+</nav>
 <header id="accueil" class="hero">
 <div class="invite-scene"><div class="invite-envelope" aria-hidden="true"><div class="envelope-back"></div><div class="envelope-flap"></div><div class="envelope-front"></div></div><div class="invite-card"><div class="contenu">
 <p class="kicker">Nous nous marions !</p>
@@ -930,6 +969,30 @@ function countdown(){let left=Math.max(0,Math.floor((new Date("2027-07-24T14:00:
  const advice=document.getElementById("conseils"),aurora=document.querySelector(".aurora-zone");
  const ring=document.getElementById("reading-ring"),ringFill=ring.querySelector(".ring-fill"),ringText=document.getElementById("reading-percent");
  ring.hidden=false;
+ const trail=document.getElementById("chapter-trail"),trailPath=trail.querySelector(".trail-progress");
+ const trailLinks=Array.from(trail.querySelectorAll("a[href^='#']"));
+ const trailSections=trailLinks.map(a=>document.getElementById(a.getAttribute("href").slice(1)));
+ const trailScreen=matchMedia("(min-width:1200px) and (min-height:481px)");
+ let lastChapter=-1;
+ trailLinks[0].addEventListener("click",()=>{title.setAttribute("tabindex","-1");title.focus({preventScroll:true});});
+ function drawTrail(still,vh){
+  // The margin stays clear on the invitation and on compact screens.
+  const visible=trailScreen.matches&&title.getBoundingClientRect().bottom<=0;
+  if(trail.hidden===visible)trail.hidden=!visible;
+  if(!visible)return;
+  const trigger=Math.min(vh*.65,Math.max(vh*.34,nav.offsetHeight+110));
+  const tops=trailSections.map(section=>section.getBoundingClientRect().top);
+  let current=0;for(let i=1;i<tops.length;i++)if(tops[i]<=trigger)current=i;
+  let frac=0;
+  if(current<tops.length-1){const distance=tops[current+1]-tops[current];if(distance>0)frac=clamp((trigger-tops[current])/distance);}
+  const progress=(current+frac)/(tops.length-1)*100;
+  trailPath.style.strokeDashoffset=String(still?0:100-progress);
+  if(current!==lastChapter){
+   trailLinks.forEach((a,i)=>{a.classList.toggle("is-passed",i<current);if(i===current)a.setAttribute("aria-current","location");else a.removeAttribute("aria-current");});
+   lastChapter=current;
+  }
+ }
+
  function splitHeading(h,scatter){
   const words=h.textContent.trim().split(/\s+/);h.setAttribute("aria-label",h.textContent.trim());h.replaceChildren();
   let idx=0;const letters=[];
@@ -982,6 +1045,7 @@ function countdown(){let left=Math.max(0,Math.floor((new Date("2027-07-24T14:00:
   const height=document.documentElement.scrollHeight-vh;
   const percent=height>0?Math.round(clamp(window.scrollY/height)*100):100;
   ringFill.style.strokeDashoffset=String(100-percent);ringText.textContent=percent+"%";ring.setAttribute("aria-valuenow",String(percent));
+  drawTrail(still,vh);
   // Palette : le panneau fixe est limité à son chapitre, pas au reste du site.
   let active=0, best=Infinity;
   for(let i=0;i<steps.length;i++){const r=steps[i].getBoundingClientRect();const d=Math.abs(r.top+r.height/2-vh*.5);if(d<best){best=d;active=i;}}
