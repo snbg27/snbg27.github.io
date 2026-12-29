@@ -314,16 +314,6 @@ html:not(.enhanced-site) .palette-final,.motion-off .palette-final{min-height:0;
 .enhanced-site:not(.motion-off) .assembly-card{transform:translate3d(var(--assembly-x,0px),var(--assembly-y,0px),0);opacity:.28;filter:blur(8px);transition:transform 1.15s cubic-bezier(.16,.76,.22,1),opacity .92s ease,filter 1.05s ease;transition-delay:var(--assembly-delay,0ms)}
 .enhanced-site:not(.motion-off) .assembly-card.assembly-entered,.enhanced-site:not(.motion-off) .assembly-card:focus-within{transform:none;opacity:1;filter:none}
 .enhanced-site:not(.motion-off) .assembly-card:focus-within{transition:none}
-.palette-final{position:relative;isolation:isolate;overflow:hidden;background:#f8dfd8}
-.palette-final-card{position:relative;z-index:1;background:#fffaf4e8}
-.palette-float{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;background:#f8e5df}
-.palette-float i{position:absolute;width:60%;aspect-ratio:1;border-radius:50%;filter:blur(clamp(35px,5vw,75px));opacity:.8;background:#b81854;left:-10%;top:-10%;animation:palette-float 14s ease-in-out infinite alternate;animation-play-state:paused}
-.palette-final.palette-current .palette-float i{animation-play-state:running}
-.palette-float i:nth-child(2){background:#e46c18;left:auto;right:-15%;top:20%;animation-delay:-5s}
-.palette-float i:nth-child(3){background:#f5d6df;left:25%;top:auto;bottom:-30%;animation-delay:-9s}
-.palette-float i:nth-child(4){background:#d5dfd0;left:22%;top:-24%;animation-delay:-3s;opacity:.65}
-@keyframes palette-float{to{transform:translate(25%,20%) scale(1.2)}}
-.palette-stage.mesh-active .palette-mesh{opacity:0}
 #conseils{padding-bottom:clamp(45px,7vw,88px)}
 #conseils>.contenu{max-width:880px}
 #conseils .sun-title{text-align:center;font-size:clamp(1.85rem,3.8vw,3rem);margin-bottom:1.65rem}
@@ -339,9 +329,9 @@ html:not(.enhanced-site) .palette-final,.motion-off .palette-final{min-height:0;
 .enhanced-site:not(.motion-off) #conseils.sun-entered .sun-title .letter-glyph{animation:letter-assemble 1.35s cubic-bezier(.15,.75,.22,1) var(--ld) both}
 @keyframes letter-assemble{to{transform:none;opacity:1;filter:blur(0)}}
 .enhanced-site:not(.motion-off) .sun-card{opacity:0;transform:translateY(36px);filter:blur(5px)}
-.enhanced-site:not(.motion-off) #conseils.sun-entered .sun-card{animation:sun-card-in .9s 1.15s cubic-bezier(.15,.75,.22,1) both}
+.enhanced-site:not(.motion-off) #conseils.sun-entered .sun-card{animation:sun-card-in .9s 1.4s cubic-bezier(.15,.75,.22,1) both}
 @keyframes sun-card-in{from{opacity:0;transform:translateY(36px);filter:blur(5px)}to{opacity:1;transform:none;filter:none}}
-.enhanced-site:not(.motion-off) #conseils.sun-entered .sun-art img{animation:sun-rise 1.45s 1.38s cubic-bezier(.18,.7,.25,1) both}
+.enhanced-site:not(.motion-off) #conseils.sun-entered .sun-art img{animation:sun-rise 1.45s 1.65s cubic-bezier(.18,.7,.25,1) both}
 @keyframes sun-rise{from{transform:translateY(100%) scale(.88);opacity:0}to{transform:none;opacity:1}}
 /* Aurore pastel : un seul calque de la taille de l’écran, derrière toute la fin de page. */
 .aurora-zone{position:relative;isolation:isolate;background:#faf0ea;padding-bottom:clamp(45px,6vw,85px)}
@@ -361,13 +351,13 @@ footer{margin-top:0}
 .reading-ring svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;transform:rotate(-90deg)}
 .reading-ring circle{fill:none;stroke-width:3}.ring-track{stroke:#f0dfda}.ring-fill{stroke:#b81854;stroke-dasharray:100;stroke-dashoffset:100;stroke-linecap:round}
 .motion-off .sun-title .letter-glyph,.motion-off .sun-card,.motion-off .sun-art img,.motion-off .repousse .letter-glyph{opacity:1!important;filter:none!important;transform:none!important}
-.motion-off .palette-float,.motion-off .aurora-stage{display:none}
+.motion-off .aurora-stage{display:none}
 .motion-off .aurora-zone{background:#fbf7f1}
 .motion-off .souvenir-card.ferme::after,.motion-off .souvenir-card.ferme::before{display:none}
 @media(max-width:850px){.souvenirs-grid{grid-template-columns:1fr}.souvenirs-grid>.souvenir-card{padding:1.3rem}.souvenir-card h3{font-size:1.5rem}.souvenir-card .attente-souvenir{margin-top:1rem}}
 @media(max-width:520px){.conseils-single .sun-card{grid-template-columns:1fr;gap:0}.sun-art{max-width:155px;margin:auto;grid-row:1}.sun-copy h3{margin-top:.7rem}.aurora-zone .form-wrap{padding:18px 15px}.motion-controls .motion-toggle{padding:.52rem .7rem}.reading-ring{width:36px;height:36px}}
 @media(pointer:coarse){.souvenir-card.ferme::after{display:none}.souvenir-card.ferme::before{opacity:.3}}
-@media(prefers-reduced-motion:reduce){.palette-float i,.aurora-stage::before{animation:none}.assembly-card{filter:none!important}.sun-title .letter-glyph,.sun-card,.sun-art img{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}}
+@media(prefers-reduced-motion:reduce){.aurora-stage::before{animation:none}.assembly-card{filter:none!important}.sun-title .letter-glyph,.sun-card,.sun-art img{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}}
 
 
 /* V0.12.3 — le chemin des chapitres, dans la marge gauche. */
@@ -389,6 +379,47 @@ footer{margin-top:0}
 @media(max-width:1199px),(max-height:480px){.chapter-trail{display:none!important}}
 .motion-off .trail-progress{stroke-dashoffset:0!important;stroke:#b7778c}
 .motion-off .chapter-trail a,.motion-off .trail-label,.motion-off .trail-bud{transition:none!important}
+
+
+/* V0.12.4 – titres qui se déchiffrent, sans bibliothèque ni décalage de mise en page. */
+.scramble-heading{position:relative}
+.scramble-heading .scramble-real-text{display:inline!important}
+.scramble-heading>.scramble-overlay{display:none!important;position:absolute;inset:0;pointer-events:none;overflow:hidden;color:inherit;font:inherit;letter-spacing:inherit;text-align:inherit;line-height:inherit;z-index:2}
+.scramble-heading.scramble-running .scramble-real-text{visibility:hidden}
+.scramble-heading.scramble-running>.scramble-overlay{display:block!important}
+.scramble-heading.scramble-intro>.scramble-overlay{font-size:.76em;letter-spacing:.025em;line-height:1.2;color:#a0174c}
+.hero h1.scramble-intro>.scramble-overlay{color:#b81854}
+.souvenir-card h3>.scramble-overlay{left:60px}
+.aurora-zone #conseils .sun-card{background:linear-gradient(120deg,#fffdfaeb 20%,#fff0dbe8)}
+.aurora-zone #conseils{padding-bottom:clamp(34px,5vw,68px)}
+.motion-off .scramble-heading .scramble-real-text{visibility:visible!important}
+.motion-off .scramble-heading>.scramble-overlay{display:none!important}
+
+
+/* V0.12.5 — une enveloppe ouverte demeure derrière son carton. */
+.invite-scene{width:min(86%,1100px)}
+.invite-envelope-rest{position:absolute;z-index:1;pointer-events:none;left:17%;top:24%;width:87%;height:65%;transform:translate(5%,1%) rotate(9deg);transform-origin:50% 65%;opacity:1;animation:open-envelope-rest 2.1s cubic-bezier(.2,.7,.25,1) both;filter:drop-shadow(3px 9px 14px #74544a27)}
+.envelope-rest-body,.envelope-rest-lining,.envelope-rest-pocket{position:absolute;inset:0;border-radius:12px}
+.envelope-rest-body{background:#fffaf6;border:1px solid #e6d3ca}
+.envelope-rest-lining{inset:6% 3.5% 8%;background:linear-gradient(155deg,#efd0d1,#f5dddb 60%,#e0b2b8);border:1px solid #e3c2c1}
+.envelope-rest-flap{position:absolute;bottom:98%;left:0;width:100%;height:47%;background:linear-gradient(165deg,#fffaf6 0%,#f2dfdb 9%,#e8c1c6 70%,#e5bdc0);clip-path:polygon(0 100%,8% 85%,48% 2%,52% 2%,92% 85%,100% 100%)}
+.envelope-rest-pocket{background:linear-gradient(155deg,#fffdf9,#f2e5df);clip-path:polygon(0 0,50% 60%,100% 0,100% 100%,0 100%);border:1px solid #e5d7cf}
+@keyframes open-envelope-rest{0%,55%{opacity:0;transform:translate(0,0) rotate(0deg)}100%{opacity:1;transform:translate(5%,1%) rotate(9deg)}}
+.hero h1.names-reveal .nom-samuel,.hero h1.names-reveal .esperluette,.hero h1.names-reveal .nom-nathalie{display:inline-block;animation:names-focus 1.45s cubic-bezier(.18,.7,.22,1) both}
+.hero h1.names-reveal .nom-samuel{animation-delay:1.15s}
+.hero h1.names-reveal .esperluette{animation-delay:1.32s}
+.hero h1.names-reveal .nom-nathalie{animation-delay:1.47s}
+@keyframes names-focus{from{filter:blur(19px);opacity:0;transform:translateY(12px)}to{filter:blur(0);opacity:1;transform:none}}
+/* The cards enter with explicit keyframes rather than relying on a transition
+   between two styles that might be applied during the same scroll frame. */
+.enhanced-site:not(.motion-off) .assembly-card{transform:none;opacity:1;filter:none;transition:box-shadow .25s,border-color .25s}
+.enhanced-site:not(.motion-off) .assembly-card.assembly-animate{animation:assembly-arrive 1.32s cubic-bezier(.14,.72,.24,1) var(--assembly-delay,0ms) both;will-change:transform,opacity,filter}
+@keyframes assembly-arrive{0%{transform:translate3d(var(--assembly-x,0px),var(--assembly-y,0px),0);opacity:.2;filter:blur(10px)}40%{opacity:.79;filter:blur(3px)}100%{transform:none;opacity:1;filter:none}}
+.enhanced-site:not(.motion-off) .assembly-card:focus-within{animation:none!important;transform:none;filter:none;opacity:1}
+@media(max-width:720px){.invite-scene{width:90%}.invite-envelope-rest{left:15%;width:87%;transform:translate(5%,1%) rotate(9deg)}.hero h1.names-reveal .ligne-nathalie{display:block}}
+.motion-off .names-reveal .nom-samuel,.motion-off .names-reveal .esperluette,.motion-off .names-reveal .nom-nathalie{animation:none!important;opacity:1;filter:none;transform:none}
+.motion-off .invite-envelope-rest{animation:none!important;opacity:1}
+@media(prefers-reduced-motion:reduce){.hero h1.names-reveal .nom-samuel,.hero h1.names-reveal .esperluette,.hero h1.names-reveal .nom-nathalie,.assembly-card.assembly-animate,.invite-envelope-rest{animation:none!important;opacity:1;filter:none}}
 
 </style>
 </head>
@@ -416,9 +447,9 @@ footer{margin-top:0}
 <li><a href="#faq" title="Questions" style="--bud-x:26px"><span class="trail-bud" aria-hidden="true"></span><span class="trail-label">Questions</span></a></li></ol>
 </nav>
 <header id="accueil" class="hero">
-<div class="invite-scene"><div class="invite-envelope" aria-hidden="true"><div class="envelope-back"></div><div class="envelope-flap"></div><div class="envelope-front"></div></div><div class="invite-card"><div class="contenu">
+<div class="invite-scene"><div class="invite-envelope-rest" aria-hidden="true"><div class="envelope-rest-flap"></div><div class="envelope-rest-body"></div><div class="envelope-rest-lining"></div><div class="envelope-rest-pocket"></div></div><div class="invite-envelope" aria-hidden="true"><div class="envelope-back"></div><div class="envelope-flap"></div><div class="envelope-front"></div></div><div class="invite-card"><div class="contenu">
 <p class="kicker">Nous nous marions !</p>
-<h1><span class="nom-samuel">Samuel</span> <span class="ligne-nathalie"><span class="esperluette">&amp;</span> <span class="nom-nathalie">Nathalie</span></span></h1>
+<h1 class="names-reveal"><span class="nom-samuel">Samuel</span> <span class="ligne-nathalie"><span class="esperluette">&amp;</span> <span class="nom-nathalie">Nathalie</span></span></h1>
 <p class="quand">Samedi 24 juillet 2027 · Neuville-sur-Brenne</p>
 <p class="intro-text">C’est parti pour une journée pleine de rires, de surprises et de fête ! Nous avons tellement hâte de la partager avec vous.</p>
 <div class="countdown" id="countdown" aria-label="Compte à rebours avant le mariage"><div><b id="days">—</b><small>jours</small></div><div><b id="hours">—</b><small>heures</small></div><div><b id="mins">—</b><small>minutes</small></div><div><b id="secs">—</b><small>secondes</small></div></div>
@@ -426,7 +457,7 @@ footer{margin-top:0}
 <a class="hero-next" href="#film" aria-label="Découvrir la suite">↓</a>
 </header>
 <main>
-<section id="film" class="film"><div class="contenu"><div class="center"><h2>Tout commence ici…</h2><p class="section-lead">Une petite surprise avant de découvrir la suite.</p></div>
+<section id="film" class="film"><div class="contenu"><div class="center"><h2 data-scramble="ATTENTION, SURPRISE !">Tout commence ici…</h2><p class="section-lead">Une petite surprise avant de découvrir la suite.</p></div>
 <div class="film-frame" id="film-frame"><iframe class="film-preview" src="jeu.html?apercu=1" scrolling="no" title="Aperçu de l'introduction" tabindex="-1" aria-hidden="true" loading="eager"></iframe><button class="film-cover" id="play-intro" aria-label="Lancer l’introduction"><span class="play-circle">▶</span><span class="caption-play">Lancer l’introduction</span></button></div>
 <div class="film-toolbar"><a href="#repondre">Aller directement à la réponse</a><button type="button" class="lien" id="close-game" hidden>Fermer et revenir à l'aperçu</button></div>
 <div class="quick-grid"><a class="featured" href="#repondre"><b>Je réponds</b><small>Présence et informations utiles</small></a><a href="#programme"><b>Le programme</b><small>Les temps forts du week-end</small></a><a href="#lieux"><b>Les lieux</b><small>Adresses et itinéraires</small></a><a href="#logement"><b>Où dormir ?</b><small>Préparer votre séjour</small></a></div>
@@ -434,7 +465,7 @@ footer{margin-top:0}
 
   <section id="programme">
     <div class="contenu">
-      <h2>Le programme</h2>
+      <h2 data-scramble="ON FAIT QUOI ?">Le programme</h2>
       <p>Rendez-vous à 14&nbsp;h à la mairie. Ensuite, place à la fête, sans horaires chronométrés&nbsp;: nous profiterons de chaque moment ensemble !</p>
       <dl class="programme">
         <dt>14&nbsp;h</dt>
@@ -450,13 +481,13 @@ footer{margin-top:0}
   </section>
 
   <section id="lieux"><div class="contenu">
-<h2>Les lieux du mariage</h2><div class="two-cards">
-<article class="info-card"><h3>La mairie</h3><p>8, rue du 8-Mai-1945<br>37110 Neuville-sur-Brenne<br>Rendez-vous à 14 h le samedi.</p><a href="https://www.google.com/maps/search/?api=1&amp;query=8+rue+du+8-Mai-1945%2C+37110+Neuville-sur-Brenne%2C+France" target="_blank" rel="noopener noreferrer">Voir sur Google Maps</a></article>
-<article class="info-card"><h3>Château de Saint-Cyr-du-Gault</h3><p>34, rue de la République<br>41190 Saint-Cyr-du-Gault<br>Réception et brunch du dimanche. Stationnement sur place.</p><a href="https://www.google.com/maps/search/?api=1&amp;query=34+Rue+de+la+R%C3%A9publique%2C+41190+Saint-Cyr-du-Gault%2C+France" target="_blank" rel="noopener noreferrer">Voir sur Google Maps</a></article></div>
+<h2 data-scramble="GPS DES MARIÉS">Les lieux du mariage</h2><div class="two-cards">
+<article class="info-card"><h3 data-scramble="RENDEZ-VOUS À LA MAIRIE">La mairie</h3><p>8, rue du 8-Mai-1945<br>37110 Neuville-sur-Brenne<br>Rendez-vous à 14 h le samedi.</p><a href="https://www.google.com/maps/search/?api=1&amp;query=8+rue+du+8-Mai-1945%2C+37110+Neuville-sur-Brenne%2C+France" target="_blank" rel="noopener noreferrer">Voir sur Google Maps</a></article>
+<article class="info-card"><h3 data-scramble="CAP SUR LE CHÂTEAU">Château de Saint-Cyr-du-Gault</h3><p>34, rue de la République<br>41190 Saint-Cyr-du-Gault<br>Réception et brunch du dimanche. Stationnement sur place.</p><a href="https://www.google.com/maps/search/?api=1&amp;query=34+Rue+de+la+R%C3%A9publique%2C+41190+Saint-Cyr-du-Gault%2C+France" target="_blank" rel="noopener noreferrer">Voir sur Google Maps</a></article></div>
 </div></section>
   <section id="logement">
     <div class="contenu">
-      <h2>Où dormir&nbsp;?</h2>
+      <h2 data-scramble="DODO EXPRESS">Où dormir&nbsp;?</h2>
       <p>Pour profiter pleinement du week-end, nous vous conseillons de réserver votre hébergement à proximité du château de Saint-Cyr-du-Gault, idéalement dans un rayon d’environ 30 km. En plein été, mieux vaut s’y prendre tôt !</p>
       <div class="hebergement-grid">
         <a class="hebergement-lien" href="https://www.airbnb.fr/s/Saint-Cyr-du-Gault--France/homes?checkin=2027-07-24&amp;checkout=2027-07-25&amp;adults=2" target="_blank" rel="noopener noreferrer">
@@ -474,7 +505,7 @@ footer{margin-top:0}
   </section>
 
   <section id="couleurs" class="couleurs-chapter" aria-labelledby="couleurs-title">
-  <div class="contenu palette-intro"><h2 id="couleurs-title">Une touche de nos couleurs ?</h2><p>Si le cœur vous en dit, ajoutez un petit accessoire aux couleurs de notre mariage : une fleur, un foulard, une cravate… Rien d'obligatoire !</p></div>
+  <div class="contenu palette-intro"><h2 id="couleurs-title" data-scramble="FLEURS EN FOLIE !">Une touche de nos couleurs ?</h2><p>Si le cœur vous en dit, ajoutez un petit accessoire aux couleurs de notre mariage : une fleur, un foulard, une cravate… Rien d'obligatoire !</p></div>
   <div class="palette-story" id="palette-story">
     <div class="palette-stage" aria-hidden="true"><div class="palette-mesh"><i></i><i></i><i></i><i></i></div></div>
     <div class="palette-steps">
@@ -484,23 +515,24 @@ footer{margin-top:0}
       <div class="palette-step" data-bg="#D5DFD0" data-ink="#2A3326"><p>Vert sauge</p></div>
       <div class="palette-step" data-bg="#FAF4F0" data-ink="#332E2B"><p>Ivoire</p></div>
       <div class="palette-step palette-final" data-bg="#FAF4F0" data-ink="#2D2427" data-mesh="true">
-        <div class="palette-float" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="palette-final-card"><img src="assets/logo-mariage.webp" alt="" width="2048" height="2048" loading="lazy"><h3>Les couleurs de notre mariage</h3><div class="palette-mariage" aria-label="Palette du mariage">
+        <div class="palette-final-card"><img src="assets/logo-mariage.webp" alt="" width="2048" height="2048" loading="lazy"><h3 data-scramble="ARC-EN-CIEL CHAMPÊTRE">Les couleurs de notre mariage</h3><div class="palette-mariage" aria-label="Palette du mariage">
           <div class="palette-teinte"><i style="background:#B81854"></i>Framboise</div><div class="palette-teinte"><i style="background:#E46C18"></i>Orange</div><div class="palette-teinte"><i style="background:#F5D6DF"></i>Rose poudré</div><div class="palette-teinte"><i style="background:#D5DFD0"></i>Vert sauge</div><div class="palette-teinte"><i style="background:#FAF4F0"></i>Ivoire</div>
         </div></div>
       </div>
     </div>
   </div>
 </section>
+<div class="aurora-zone"><div class="aurora-stage" aria-hidden="true"></div>
 <section id="conseils"><div class="contenu">
-    <h2 class="sun-title" id="conseils-title">Quelques conseils pour le jour J</h2>
+    <h2 class="sun-title" id="conseils-title" data-scramble="ALERTE CANICULE !">Quelques conseils pour le jour J</h2>
     <div class="conseils-single">
-      <article class="info-card sun-card"><div class="sun-copy"><h3>Prêts à faire la fête ?</h3><p>En plein mois de juillet, on risque d'avoir (très) chaud ! Pensez à prendre des vêtements de rechange, des baskets et des tongs pour profiter de la journée et danser jusqu’au bout de la nuit.</p></div><div class="sun-art"><img src="assets/soleil-aquarelle.webp" alt="" width="600" height="600" loading="eager"></div></article>
+      <article class="info-card sun-card"><div class="sun-copy"><h3 data-scramble="BASKETS ET TONGS">Prêts à faire la fête ?</h3><p>En plein mois de juillet, on risque d'avoir (très) chaud ! Pensez à prendre des vêtements de rechange, des baskets et des tongs pour profiter de la journée et danser jusqu’au bout de la nuit.</p></div><div class="sun-art"><img src="assets/soleil-aquarelle.webp" alt="" width="600" height="600" loading="eager"></div></article>
     </div>
   </div></section>
-  <div class="aurora-zone"><div class="aurora-stage" aria-hidden="true"></div>
+  
   <section id="repondre">
     <div class="contenu form-wrap">
-      <h2>Vous venez&nbsp;?</h2>
+      <h2 data-scramble="ON COMPTE SUR VOUS !">Vous venez&nbsp;?</h2>
       <p>Un seul formulaire par foyer&nbsp;: ajoutez chaque personne (couple, enfants) avec le bouton en bas de la liste. Merci de répondre avant le <strong data-limite>25 février 2027</strong>.</p>
       <p class="note">Aucun code ne vous est demandé la première fois. Vous recevrez un récapitulatif et votre code personnel par e-mail pour ajouter ou modifier des personnes.</p>
 
@@ -550,21 +582,21 @@ footer{margin-top:0}
       </form>
 
       <div id="merci" class="merci" hidden>
-        <h3>Merci, c'est bien reçu&nbsp;!</h3>
+        <h3 data-scramble="MISSION ACCOMPLIE !">Merci, c'est bien reçu&nbsp;!</h3>
         <p>Votre réponse est enregistrée et les mariés vont la vérifier. <span id="mail-result"></span></p>
         <p>À très vite dans les champs.</p>
       </div>
     </div>
   </section>
 <section id="souvenirs"><div class="contenu">
-<h2>Des moments à partager</h2>
-<div class="souvenir-auth"><h3>Votre espace invité</h3><p class="note">Identifiez-vous une seule fois pour proposer une chanson et, dès le jour J, envoyer vos photos et vidéos, avec le code reçu par e-mail après votre réponse.</p>
+<h2 data-scramble="SOUVENIRS EN PAGAILLE">Des moments à partager</h2>
+<div class="souvenir-auth"><h3 data-scramble="SÉSAME, OUVRE-TOI !">Votre espace invité</h3><p class="note">Identifiez-vous une seule fois pour proposer une chanson et, dès le jour J, envoyer vos photos et vidéos, avec le code reçu par e-mail après votre réponse.</p>
 <form id="souvenir-auth"><div class="duo"><label>Votre adresse e-mail<input name="email" type="email" required autocomplete="email"></label><label>Votre code de foyer<input name="code" type="password" required autocomplete="off" spellcheck="false" autocapitalize="off" maxlength="40"></label></div><div><button class="btn btn-second" type="submit">Me connecter</button> <button class="lien" type="button" id="souvenir-deconnexion" hidden>Se déconnecter</button></div><p class="statut" role="status" aria-live="polite"></p></form></div>
 <div class="souvenirs-grid">
-  <article class="souvenir-card"><h3><span class="souvenir-icon musique" aria-hidden="true"></span>Une chanson pour la soirée</h3><p>Quel morceau vous ferait courir sur la piste de danse ? Une chanson par personne inscrite : chacun peut choisir la sienne !</p>
+  <article class="souvenir-card"><h3 data-scramble="DJ, À TOI DE JOUER !"><span class="souvenir-icon musique" aria-hidden="true"></span>Une chanson pour la soirée</h3><p>Quel morceau vous ferait courir sur la piste de danse ? Une chanson par personne inscrite : chacun peut choisir la sienne !</p>
     <form id="music-form"><label>Qui propose cette chanson ?<select name="personne" required disabled><option value="">Identifiez d’abord votre foyer</option></select></label><label>Chanson <input name="titre" type="text" maxlength="160" required placeholder="Titre"></label><label>Artiste <input name="artiste" type="text" maxlength="120" placeholder="Artiste ou groupe"></label><div class="piege" aria-hidden="true"><label>Ne pas remplir<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div><p class="privacy-note">Si vous proposez un nouveau titre pour la même personne, il remplacera sa précédente suggestion.</p><button class="btn" type="submit">Proposer une chanson</button><p class="statut" role="status" aria-live="polite"></p></form>
   </article>
-  <article class="souvenir-card photo-card ferme" data-jour-j><h3><span class="souvenir-icon photo" aria-hidden="true"></span>Partagez vos plus belles photos</h3><p>Vos photos seront déposées dans notre espace privé. Seuls les mariés pourront les consulter et les sélectionner. Aucune galerie publique pour le moment.</p><p class="photo-quota"><strong>30 photos maximum par personne.</strong><br>Choisissez vos plus beaux souvenirs : privilégiez la qualité plutôt que la quantité&nbsp;!</p>
+  <article class="souvenir-card photo-card ferme" data-jour-j><h3 data-scramble="CLIC CLAC !"><span class="souvenir-icon photo" aria-hidden="true"></span>Partagez vos plus belles photos</h3><p>Vos photos seront déposées dans notre espace privé. Seuls les mariés pourront les consulter et les sélectionner. Aucune galerie publique pour le moment.</p><p class="photo-quota"><strong>30 photos maximum par personne.</strong><br>Choisissez vos plus beaux souvenirs : privilégiez la qualité plutôt que la quantité&nbsp;!</p>
     <p class="attente-souvenir">Bientôt disponible — patience, il faut attendre le jour J !</p><form id="photo-form"><label>Qui nous envoie les photos ?<select name="personne" required disabled><option value="">Identifiez d’abord votre foyer</option></select></label>
       <label>Choisir des photos<input name="photos" type="file" accept=".jpg,.jpeg,.png,.webp,.heic,.heif,image/jpeg,image/png,image/webp,image/heic,image/heif" multiple required><span class="aide">Par envoi : 5 photos maximum, de 20 Mo chacune. Vous pouvez effectuer plusieurs envois.</span></label>
       <label class="choix consent"><input type="checkbox" name="accord" required> Je suis autorisé·e à transmettre ces photos aux mariés ; je respecte l’accord des personnes identifiables (ou de leur représentant légal).</label>
@@ -573,21 +605,21 @@ footer{margin-top:0}
       <button class="btn" type="submit">Envoyer mes photos</button><p class="statut" role="status" aria-live="polite"></p>
     </form>
   </article>
-  <article class="souvenir-card photo-card video-card ferme" data-jour-j><h3><span class="souvenir-icon video" aria-hidden="true"></span>Vos petits moments en vidéo</h3><p>Un moment drôle, une danse, un souvenir pris sur le vif ? Envoyez-nous vos vidéos souvenirs en privé.</p><p class="photo-quota"><strong>5 vidéos maximum par personne.</strong> 100 Mo maximum par vidéo (MP4 ou MOV). Une vidéo par envoi.</p><p class="attente-souvenir">Bientôt disponible — patience, il faut attendre le jour J !</p>
+  <article class="souvenir-card photo-card video-card ferme" data-jour-j><h3 data-scramble="SILENCE, ON TOURNE !"><span class="souvenir-icon video" aria-hidden="true"></span>Vos petits moments en vidéo</h3><p>Un moment drôle, une danse, un souvenir pris sur le vif ? Envoyez-nous vos vidéos souvenirs en privé.</p><p class="photo-quota"><strong>5 vidéos maximum par personne.</strong> 100 Mo maximum par vidéo (MP4 ou MOV). Une vidéo par envoi.</p><p class="attente-souvenir">Bientôt disponible — patience, il faut attendre le jour J !</p>
   <form id="video-form"><label>Qui nous envoie la vidéo ?<select name="personne" required disabled><option value="">Identifiez d’abord votre foyer</option></select></label><label>Choisir une vidéo<input name="photos" type="file" accept=".mp4,.mov,video/mp4,video/quicktime" required></label><label class="choix consent"><input type="checkbox" name="accord" required> Je suis autorisé·e à transmettre cette vidéo aux mariés ; je respecte l’accord des personnes identifiables (ou de leur représentant légal).</label><div class="piege" aria-hidden="true"><label>Ne pas remplir<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div><p class="privacy-note">Les vidéos restent privées, sans publication automatique. <a href="confidentialite.html">Confidentialité</a></p><button class="btn" type="submit">Envoyer ma vidéo</button><p class="statut" role="status" aria-live="polite"></p></form></article>
 </div></div></section>
-<section id="faq" class="faq"><div class="contenu"><h2 class="repousse">Les petites questions</h2>
+<section id="faq" class="faq"><div class="contenu"><h2 class="repousse" data-scramble="QUI A DIT ÇA ?">Les petites questions</h2>
 <details><summary>Tout le monde est-il invité au repas ?</summary><p>Oui, bien sûr ! Indiquez-nous simplement si vous serez présents.</p></details>
 <details><summary>Comment modifier ma réponse ?</summary><p>Cliquez sur « Reprendre ma réponse » puis saisissez votre adresse e-mail et le code reçu après votre première réponse. Vous pouvez ajouter ou modifier des personnes.</p></details>
 <details><summary>Que faire si j'ai une allergie ou un régime particulier ?</summary><p>Vous pouvez l'indiquer pour chaque invité, ou nous contacter en privé.</p></details>
-<details><summary>Je cherche un logement, où regarder ?</summary><p>Consultez la rubrique <a href="#logement">Où dormir ?</a>.</p></details>
+<details><summary>Je cherche un logement, où regarder ?</summary><p>Consultez la rubrique <a href="#logement">Où dormir ?</a></p></details>
 </div></section>
 </div><!-- .aurora-zone -->
 </main>
 
 <footer>
   <div class="contenu">
-    <img class="footer-logo" src="assets/logo-mariage.webp" alt="Logo du mariage : t-shirt et basket garnis de fleurs des champs" width="2048" height="2048" loading="lazy"><p class="footer-brand"><span class="nom-samuel">Samuel</span> <span class="esperluette">&amp;</span> <span class="nom-nathalie">Nathalie</span></p><p>24 juillet 2027</p><p>Une question ? <a href="contact.html">Contactez-nous</a></p><div class="footer-links"><a href="contact.html">Contact</a><a href="confidentialite.html">Confidentialité</a><a href="mentions-legales.html">Mentions légales</a></div>
+    <img class="footer-logo" src="assets/logo-mariage.webp" alt="Logo du mariage : t-shirt et basket garnis de fleurs des champs" width="2048" height="2048" loading="lazy"><p class="footer-brand"><span class="nom-samuel">Samuel</span> <span class="esperluette">&amp;</span> <span class="nom-nathalie">Nathalie</span></p><p>24 juillet 2027</p><p>Une question ? <a href="contact.html">Contactez-nous</a></p><div class="footer-links"><a href="confidentialite.html">Confidentialité</a><a href="mentions-legales.html">Mentions légales</a></div>
   </div>
 </footer>
 <div class="motion-controls"><button type="button" class="motion-toggle" id="motion-toggle" aria-pressed="false" hidden><span aria-hidden="true">◉</span> <span id="motion-label">Mode accessibilité</span></button><div class="reading-ring" id="reading-ring" role="progressbar" aria-label="Progression de lecture" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><svg viewBox="0 0 44 44" aria-hidden="true"><circle class="ring-track" cx="22" cy="22" r="19" pathLength="100"/><circle class="ring-fill" cx="22" cy="22" r="19" pathLength="100"/></svg><span aria-hidden="true" id="reading-percent">0%</span></div></div>
@@ -963,8 +995,11 @@ function countdown(){let left=Math.max(0,Math.floor((new Date("2027-07-24T14:00:
  let manual;try{manual=localStorage.getItem("mariage-reduced-motion")}catch(e){}
  const reduced=()=>manual===null||manual===undefined?preference.matches:manual==="1";
  const groups=[...document.querySelectorAll(".hebergement-grid,.souvenirs-grid")];
- const cards=groups.flatMap(grid=>Array.from(grid.children).map((card,i)=>({grid,card,i})));
- cards.forEach(({card})=>card.classList.add("assembly-card"));
+ const cards=groups.flatMap(grid=>Array.from(grid.children).map((card,i)=>({grid,card,i,seen:false})));
+ cards.forEach(({card})=>{
+  card.classList.add("assembly-card");
+  card.addEventListener("animationend",e=>{if(e.target===card&&e.animationName==="assembly-arrive")card.classList.remove("assembly-animate");});
+ });
  const story=document.getElementById("palette-story"),steps=[...story.querySelectorAll(".palette-step")],stage=story.querySelector(".palette-stage");
  const advice=document.getElementById("conseils"),aurora=document.querySelector(".aurora-zone");
  const ring=document.getElementById("reading-ring"),ringFill=ring.querySelector(".ring-fill"),ringText=document.getElementById("reading-percent");
@@ -1006,12 +1041,12 @@ function countdown(){let left=Math.max(0,Math.floor((new Date("2027-07-24T14:00:
    }h.append(wrap);
   }return letters;
  }
- splitHeading(advice.querySelector("h2"),true);
+ // The advice title now uses the same deciphering effect as the other headings.
  const faqTitle=document.querySelector("#faq .repousse"),faqLetters=splitHeading(faqTitle,false);
  const pointerFine=matchMedia("(pointer:fine)");
  const resetLetters=()=>faqLetters.forEach(([,g])=>g.style.transform="");
  faqTitle.addEventListener("pointermove",e=>{
-  if(reduced()||!pointerFine.matches||e.pointerType==="touch")return;
+  if(reduced()||!pointerFine.matches||e.pointerType==="touch"||faqTitle.classList.contains("scramble-running"))return;
   for(const [a,g] of faqLetters){const r=a.getBoundingClientRect(),dx=r.left+r.width/2-e.clientX,dy=r.top+r.height/2-e.clientY,d=Math.hypot(dx,dy)||1,f=Math.max(0,1-d/120)**2*34;g.style.transform="translate("+(dx/d*f)+"px,"+(dy/d*f)+"px)";}
  });
  faqTitle.addEventListener("pointerleave",resetLetters);
@@ -1019,6 +1054,66 @@ function countdown(){let left=Math.max(0,Math.floor((new Date("2027-07-24T14:00:
   card.addEventListener("pointermove",e=>{if(reduced()||!pointerFine.matches||!card.classList.contains("ferme"))return;const r=card.getBoundingClientRect();card.style.setProperty("--light-x",(e.clientX-r.left)+"px");card.style.setProperty("--light-y",(e.clientY-r.top)+"px");});
   card.addEventListener("pointerleave",()=>{card.style.removeProperty("--light-x");card.style.removeProperty("--light-y");});
  });
+
+ const scrambles=Array.from(document.querySelectorAll("[data-scramble]")).map(h=>{
+  const original=h.textContent.trim(),alias=h.dataset.scramble;
+  h.classList.add("scramble-heading");
+  // Preserve all existing markup, including the names' colours, the icons and FAQ letter anchors.
+  if(!h.hasAttribute("aria-label"))h.setAttribute("aria-label",original);
+  const walker=document.createTreeWalker(h,NodeFilter.SHOW_TEXT),nodes=[];
+  while(walker.nextNode())if(walker.currentNode.nodeValue.trim())nodes.push(walker.currentNode);
+  for(const node of nodes){
+   const t=document.createElement("span");t.className="scramble-real-text";t.textContent=node.nodeValue;node.replaceWith(t);
+  }
+  const overlay=document.createElement("span");overlay.className="scramble-overlay";overlay.setAttribute("aria-hidden","true");h.append(overlay);
+  return {h,original,alias,overlay,done:false,running:false,timer:null,frame:0};
+ });
+ const glyphs="ABCDEFGHJKLMNPQRSTUVWXYZÀÉ—/+";
+ function finishScramble(item){
+  if(item.timer!==null)clearTimeout(item.timer);
+  if(item.frame)cancelAnimationFrame(item.frame);
+  item.timer=null;item.frame=0;item.running=false;item.done=true;
+  item.h.classList.remove("scramble-running","scramble-intro");item.overlay.textContent="";
+ }
+ function startScramble(item){
+  if(item.done||item.running||reduced())return;
+  item.running=true;
+  const delay=item.h.closest(".sun-card")?1700:0;
+  item.timer=setTimeout(()=>{
+   item.timer=null;
+   if(reduced()){finishScramble(item);return;}
+   const r=item.h.getBoundingClientRect();
+   if(r.bottom<0||r.top>innerHeight||!item.h.getClientRects().length){item.running=false;return;}
+   const start=performance.now(),letters=Array.from(item.original);
+   let last=-100;
+   item.h.classList.add("scramble-running","scramble-intro");
+   item.overlay.textContent=item.alias;
+   function tick(now){
+    if(reduced()||now-start>=1400){finishScramble(item);return;}
+    const elapsed=now-start;
+    if(elapsed>=240&&elapsed-last>=60){
+     last=elapsed;item.h.classList.remove("scramble-intro");
+     const p=Math.max(0,Math.min(1,(elapsed-240)/1160));
+     const resolved=Math.floor(letters.length*p);
+     item.overlay.textContent=letters.map((c,i)=>i<resolved||/\s|[?!…&’.,:-]/u.test(c)?c:glyphs[Math.floor(Math.random()*glyphs.length)]).join("");
+    }
+    item.frame=requestAnimationFrame(tick);
+   }
+   item.frame=requestAnimationFrame(tick);
+  },delay);
+ }
+ function checkScrambles(still,vh){
+  for(const item of scrambles){
+   if(still){if(item.running)finishScramble(item);continue;}
+   if(item.done||item.running)continue;
+   const r=item.h.getBoundingClientRect();
+   if(r.height>0&&r.top<vh*.88&&r.bottom>0&&item.h.getClientRects().length)startScramble(item);
+  }
+ }
+ // Hidden success title becomes eligible immediately when the confirmation panel opens.
+ const thanks=document.getElementById("merci");
+ if(thanks&&"MutationObserver" in window)new MutationObserver(()=>queue()).observe(thanks,{attributes:true,attributeFilter:["hidden"]});
+
  let raf=0,navVisible=null,lastPalette=-1;
  const clamp=x=>Math.max(0,Math.min(1,x));
  
@@ -1030,15 +1125,23 @@ function countdown(){let left=Math.max(0,Math.floor((new Date("2027-07-24T14:00:
    nav.inert=!show;nav.setAttribute("aria-hidden",String(!show));
   }
   root.style.setProperty("--nav-height",show?nav.offsetHeight+"px":"0px");
-  for(const {grid,card,i} of cards){
+  for(const item of cards){
+   const {grid,card,i}=item;
    const stacked=window.innerWidth<(grid.classList.contains("hebergement-grid")?900:851);
    const top=grid.getBoundingClientRect().top+(stacked?card.offsetTop:0);
-   const dist=stacked?Math.min(50,window.innerWidth*.12):Math.min(170,window.innerWidth*.12);
-   const direction=[-1,0,1][i%3];
-   card.style.setProperty("--assembly-x",(direction*dist)+"px");
-   card.style.setProperty("--assembly-y",(direction===0?90:28)+"px");
-   card.style.setProperty("--assembly-delay",stacked?"0ms":(i%3*110)+"ms");
-   if(still||top<vh*.88)card.classList.add("assembly-entered");
+   const bottom=top+(stacked?card.offsetHeight:grid.offsetHeight);
+   if(still||bottom<-vh*.12||top>vh*1.12){
+    item.seen=false;card.classList.remove("assembly-animate");continue;
+   }
+   if(!item.seen&&top<vh*.92&&bottom>Math.max(0,navVisible?nav.offsetHeight:0)){
+    item.seen=true;
+    const dist=stacked?Math.min(52,window.innerWidth*.13):Math.min(160,window.innerWidth*.12);
+    const direction=[-1,0,1][i%3];
+    card.style.setProperty("--assembly-x",(direction*dist)+"px");
+    card.style.setProperty("--assembly-y",(direction===0?100:24)+"px");
+    card.style.setProperty("--assembly-delay",stacked?"0ms":(i%3*115)+"ms");
+    card.classList.add("assembly-animate");
+   }
   }
   if(still||advice.getBoundingClientRect().top<vh*.82)advice.classList.add("sun-entered");
   const ar=aurora.getBoundingClientRect();aurora.classList.toggle("aurora-visible",!still&&ar.top<vh&&ar.bottom>0);
@@ -1046,6 +1149,7 @@ function countdown(){let left=Math.max(0,Math.floor((new Date("2027-07-24T14:00:
   const percent=height>0?Math.round(clamp(window.scrollY/height)*100):100;
   ringFill.style.strokeDashoffset=String(100-percent);ringText.textContent=percent+"%";ring.setAttribute("aria-valuenow",String(percent));
   drawTrail(still,vh);
+  checkScrambles(still,vh);
   // Palette : le panneau fixe est limité à son chapitre, pas au reste du site.
   let active=0, best=Infinity;
   for(let i=0;i<steps.length;i++){const r=steps[i].getBoundingClientRect();const d=Math.abs(r.top+r.height/2-vh*.5);if(d<best){best=d;active=i;}}
@@ -1054,7 +1158,7 @@ function countdown(){let left=Math.max(0,Math.floor((new Date("2027-07-24T14:00:
  }
  function queue(){if(!raf)raf=requestAnimationFrame(draw);}
  function mode(){
-  const still=reduced();root.classList.toggle("motion-off",still);if(still)resetLetters();
+  const still=reduced();root.classList.toggle("motion-off",still);if(still){resetLetters();for(const item of scrambles)if(item.running)finishScramble(item);}
   toggle.setAttribute("aria-pressed",String(still));label.textContent=still?"Accessibilité : activée":"Mode accessibilité";
   toggle.title=still?"Les animations décoratives sont désactivées":"Désactiver les animations décoratives";
   lastPalette=-1;queue();
