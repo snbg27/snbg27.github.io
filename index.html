@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<link rel="icon" href="assets/logo-mariage.webp" type="image/webp"><title>Samuel &amp; Nathalie — 24 juillet 2027</title>
+<link rel="icon" href="assets/favicon.png?v=2" type="image/png"><title>Samuel &amp; Nathalie — 24 juillet 2027</title>
 <meta name="description" content="Samuel et Nathalie se marient le 24 juillet 2027 à Neuville-sur-Brenne. Programme, hébergement et réponse à l'invitation.">
 <style>
   :root {
@@ -294,6 +294,81 @@ html:not(.enhanced-site) .palette-final,.motion-off .palette-final{min-height:0;
 @media(prefers-reduced-motion:reduce){.palette-stage{transition:none}.palette-mesh i{animation:none}.assembly-card{transform:none!important;opacity:1!important}}
 @media(max-width:600px){.palette-step{min-height:58svh}.palette-final{min-height:70svh}.palette-final-card{padding:24px 14px}.palette-final-card .palette-mariage{gap:5px}.motion-toggle{font-size:.72rem;padding:.54rem .8rem}.hero{padding-top:26px}.palette-mesh i{width:85vw;height:85vw}}
 
+
+/* V0.12.2 — fleurs, soleil levant et mouvements décoratifs accessibles. */
+.souvenirs-grid{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:14px}
+.souvenirs-grid>.souvenir-card{grid-column:auto;min-width:0;display:flex;flex-direction:column;position:relative;isolation:isolate;padding:clamp(14px,1.6vw,23px)}
+.souvenirs-grid>.souvenir-card:first-child{grid-column:auto}
+.souvenir-card h3{font-size:clamp(1.13rem,1.7vw,1.5rem);line-height:1.16;gap:.45rem}
+.souvenir-card .souvenir-icon{width:53px;height:53px;flex:0 0 53px}
+.souvenir-card form{min-width:0;gap:.7rem}
+.souvenir-card form>*{min-width:0}
+.souvenir-card .attente-souvenir{margin-top:auto;margin-bottom:0}
+.souvenir-card.ferme{overflow:hidden;background:#efede9;color:#625b56}
+.souvenir-card.ferme::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle 155px at var(--light-x,50%) var(--light-y,24%),#fffaf1 5%,#f8e5d7 35%,transparent 100%);opacity:.2;transition:opacity .35s}
+.souvenir-card.ferme::after{content:"";position:absolute;inset:0;z-index:2;border-radius:inherit;pointer-events:none;background:radial-gradient(circle 110px at var(--light-x,50%) var(--light-y,24%),transparent 35%,#766c6520 100%);opacity:.28;transition:opacity .35s}
+.souvenir-card.ferme:hover::before{opacity:1}.souvenir-card.ferme:hover::after{opacity:.7}
+.souvenir-card.ferme .souvenir-icon{transition:opacity .35s,filter .35s;filter:saturate(.6)}
+.souvenir-card.ferme:hover .souvenir-icon{opacity:1;filter:saturate(1.15)}
+/* Entrée indépendante de la vitesse de défilement, jouée une seule fois. */
+.enhanced-site:not(.motion-off) .assembly-card{transform:translate3d(var(--assembly-x,0px),var(--assembly-y,0px),0);opacity:.28;filter:blur(8px);transition:transform 1.15s cubic-bezier(.16,.76,.22,1),opacity .92s ease,filter 1.05s ease;transition-delay:var(--assembly-delay,0ms)}
+.enhanced-site:not(.motion-off) .assembly-card.assembly-entered,.enhanced-site:not(.motion-off) .assembly-card:focus-within{transform:none;opacity:1;filter:none}
+.enhanced-site:not(.motion-off) .assembly-card:focus-within{transition:none}
+.palette-final{position:relative;isolation:isolate;overflow:hidden;background:#f8dfd8}
+.palette-final-card{position:relative;z-index:1;background:#fffaf4e8}
+.palette-float{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;background:#f8e5df}
+.palette-float i{position:absolute;width:60%;aspect-ratio:1;border-radius:50%;filter:blur(clamp(35px,5vw,75px));opacity:.8;background:#b81854;left:-10%;top:-10%;animation:palette-float 14s ease-in-out infinite alternate;animation-play-state:paused}
+.palette-final.palette-current .palette-float i{animation-play-state:running}
+.palette-float i:nth-child(2){background:#e46c18;left:auto;right:-15%;top:20%;animation-delay:-5s}
+.palette-float i:nth-child(3){background:#f5d6df;left:25%;top:auto;bottom:-30%;animation-delay:-9s}
+.palette-float i:nth-child(4){background:#d5dfd0;left:22%;top:-24%;animation-delay:-3s;opacity:.65}
+@keyframes palette-float{to{transform:translate(25%,20%) scale(1.2)}}
+.palette-stage.mesh-active .palette-mesh{opacity:0}
+#conseils{padding-bottom:clamp(45px,7vw,88px)}
+#conseils>.contenu{max-width:880px}
+#conseils .sun-title{text-align:center;font-size:clamp(1.85rem,3.8vw,3rem);margin-bottom:1.65rem}
+.conseils-single{max-width:720px;margin:auto}
+.conseils-single .sun-card{display:grid;grid-template-columns:minmax(0,1fr) clamp(135px,24vw,240px);align-items:center;gap:clamp(12px,3vw,34px);padding:clamp(22px,4vw,36px);background:linear-gradient(120deg,#fffdfa 30%,#ffead5);overflow:hidden}
+.sun-copy{position:relative;z-index:1}
+.sun-copy h3{font-size:1.52rem;color:#a93e35}
+.sun-copy p{margin:0;max-width:45ch}
+.sun-art{overflow:hidden;display:grid;place-items:center;min-width:0}
+.sun-art img{width:100%;height:auto;display:block;object-fit:contain}
+.letter-word{display:inline-block;white-space:nowrap}.letter-anchor,.letter-glyph{display:inline-block}
+.enhanced-site:not(.motion-off) .sun-title .letter-glyph{opacity:0;transform:translate(var(--lx),var(--ly)) rotate(var(--lr));filter:blur(10px)}
+.enhanced-site:not(.motion-off) #conseils.sun-entered .sun-title .letter-glyph{animation:letter-assemble 1.35s cubic-bezier(.15,.75,.22,1) var(--ld) both}
+@keyframes letter-assemble{to{transform:none;opacity:1;filter:blur(0)}}
+.enhanced-site:not(.motion-off) .sun-card{opacity:0;transform:translateY(36px);filter:blur(5px)}
+.enhanced-site:not(.motion-off) #conseils.sun-entered .sun-card{animation:sun-card-in .9s 1.15s cubic-bezier(.15,.75,.22,1) both}
+@keyframes sun-card-in{from{opacity:0;transform:translateY(36px);filter:blur(5px)}to{opacity:1;transform:none;filter:none}}
+.enhanced-site:not(.motion-off) #conseils.sun-entered .sun-art img{animation:sun-rise 1.45s 1.38s cubic-bezier(.18,.7,.25,1) both}
+@keyframes sun-rise{from{transform:translateY(100%) scale(.88);opacity:0}to{transform:none;opacity:1}}
+/* Aurore pastel : un seul calque de la taille de l’écran, derrière toute la fin de page. */
+.aurora-zone{position:relative;isolation:isolate;background:#faf0ea;padding-bottom:clamp(45px,6vw,85px)}
+.aurora-stage{position:sticky;top:0;height:100svh;margin-bottom:-100svh;overflow:hidden;z-index:-1;pointer-events:none;background:#fff5ee}
+.aurora-stage::before{content:"";position:absolute;top:50%;left:50%;width:180vmax;height:180vmax;margin:-90vmax;background:conic-gradient(from 25deg,#f9d5e0,#f6ae7a,#fff4db,#f5c2d3,#df8fa8,#fce0bd,#f9d5e0);filter:blur(80px);opacity:.62;animation:aurora-turn 22s linear infinite;animation-play-state:paused}
+.aurora-zone.aurora-visible .aurora-stage::before{animation-play-state:running}
+@keyframes aurora-turn{to{transform:rotate(1turn)}}
+.aurora-zone #repondre{padding-top:clamp(42px,6vw,80px)}
+.aurora-zone .form-wrap{padding:clamp(20px,4vw,44px);background:#fffaf6ed;border:1px solid #fff9f3;border-radius:26px;box-shadow:0 14px 45px #80524812}
+.aurora-zone .faq{padding-bottom:0}
+.aurora-zone .faq details{background:#fffdf9ed}
+#faq .repousse .letter-glyph{transition:transform .38s cubic-bezier(.17,.7,.25,1);will-change:transform}
+footer{margin-top:0}
+.motion-controls{position:fixed;left:max(14px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));display:flex;gap:8px;align-items:center;z-index:60}
+.motion-controls .motion-toggle{position:static}
+.reading-ring{width:42px;height:42px;position:relative;display:grid;place-items:center;border:1px solid #e2d5ce;border-radius:50%;background:#fffdf9;box-shadow:0 3px 18px #3b2b201f;color:#9f1a4f;font:600 10px system-ui}
+.reading-ring svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;transform:rotate(-90deg)}
+.reading-ring circle{fill:none;stroke-width:3}.ring-track{stroke:#f0dfda}.ring-fill{stroke:#b81854;stroke-dasharray:100;stroke-dashoffset:100;stroke-linecap:round}
+.motion-off .sun-title .letter-glyph,.motion-off .sun-card,.motion-off .sun-art img,.motion-off .repousse .letter-glyph{opacity:1!important;filter:none!important;transform:none!important}
+.motion-off .palette-float,.motion-off .aurora-stage{display:none}
+.motion-off .aurora-zone{background:#fbf7f1}
+.motion-off .souvenir-card.ferme::after,.motion-off .souvenir-card.ferme::before{display:none}
+@media(max-width:850px){.souvenirs-grid{grid-template-columns:1fr}.souvenirs-grid>.souvenir-card{padding:1.3rem}.souvenir-card h3{font-size:1.5rem}.souvenir-card .attente-souvenir{margin-top:1rem}}
+@media(max-width:520px){.conseils-single .sun-card{grid-template-columns:1fr;gap:0}.sun-art{max-width:155px;margin:auto;grid-row:1}.sun-copy h3{margin-top:.7rem}.aurora-zone .form-wrap{padding:18px 15px}.motion-controls .motion-toggle{padding:.52rem .7rem}.reading-ring{width:36px;height:36px}}
+@media(pointer:coarse){.souvenir-card.ferme::after{display:none}.souvenir-card.ferme::before{opacity:.3}}
+@media(prefers-reduced-motion:reduce){.palette-float i,.aurora-stage::before{animation:none}.assembly-card{filter:none!important}.sun-title .letter-glyph,.sun-card,.sun-art img{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}}
+
 </style>
 </head>
 <body>
@@ -370,7 +445,7 @@ html:not(.enhanced-site) .palette-final,.motion-off .palette-final{min-height:0;
       <div class="palette-step" data-bg="#D5DFD0" data-ink="#2A3326"><p>Vert sauge</p></div>
       <div class="palette-step" data-bg="#FAF4F0" data-ink="#332E2B"><p>Ivoire</p></div>
       <div class="palette-step palette-final" data-bg="#FAF4F0" data-ink="#2D2427" data-mesh="true">
-        <div class="palette-final-card"><img src="assets/logo-mariage.webp" alt="" width="2048" height="2048" loading="lazy"><h3>Les couleurs de notre mariage</h3><div class="palette-mariage" aria-label="Palette du mariage">
+        <div class="palette-float" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="palette-final-card"><img src="assets/logo-mariage.webp" alt="" width="2048" height="2048" loading="lazy"><h3>Les couleurs de notre mariage</h3><div class="palette-mariage" aria-label="Palette du mariage">
           <div class="palette-teinte"><i style="background:#B81854"></i>Framboise</div><div class="palette-teinte"><i style="background:#E46C18"></i>Orange</div><div class="palette-teinte"><i style="background:#F5D6DF"></i>Rose poudré</div><div class="palette-teinte"><i style="background:#D5DFD0"></i>Vert sauge</div><div class="palette-teinte"><i style="background:#FAF4F0"></i>Ivoire</div>
         </div></div>
       </div>
@@ -378,11 +453,12 @@ html:not(.enhanced-site) .palette-final,.motion-off .palette-final{min-height:0;
   </div>
 </section>
 <section id="conseils"><div class="contenu">
-    <h2>Quelques conseils pour le jour J</h2>
+    <h2 class="sun-title" id="conseils-title">Quelques conseils pour le jour J</h2>
     <div class="conseils-single">
-      <article class="info-card"><h3>Prêts à faire la fête ?</h3><p>En plein mois de juillet, on risque d'avoir (très) chaud ! Pensez à prendre des vêtements de rechange, des baskets et des tongs pour profiter de la journée et danser jusqu’au bout de la nuit.</p></article>
+      <article class="info-card sun-card"><div class="sun-copy"><h3>Prêts à faire la fête ?</h3><p>En plein mois de juillet, on risque d'avoir (très) chaud ! Pensez à prendre des vêtements de rechange, des baskets et des tongs pour profiter de la journée et danser jusqu’au bout de la nuit.</p></div><div class="sun-art"><img src="assets/soleil-aquarelle.webp" alt="" width="600" height="600" loading="eager"></div></article>
     </div>
   </div></section>
+  <div class="aurora-zone"><div class="aurora-stage" aria-hidden="true"></div>
   <section id="repondre">
     <div class="contenu form-wrap">
       <h2>Vous venez&nbsp;?</h2>
@@ -461,12 +537,13 @@ html:not(.enhanced-site) .palette-final,.motion-off .palette-final{min-height:0;
   <article class="souvenir-card photo-card video-card ferme" data-jour-j><h3><span class="souvenir-icon video" aria-hidden="true"></span>Vos petits moments en vidéo</h3><p>Un moment drôle, une danse, un souvenir pris sur le vif ? Envoyez-nous vos vidéos souvenirs en privé.</p><p class="photo-quota"><strong>5 vidéos maximum par personne.</strong> 100 Mo maximum par vidéo (MP4 ou MOV). Une vidéo par envoi.</p><p class="attente-souvenir">Bientôt disponible — patience, il faut attendre le jour J !</p>
   <form id="video-form"><label>Qui nous envoie la vidéo ?<select name="personne" required disabled><option value="">Identifiez d’abord votre foyer</option></select></label><label>Choisir une vidéo<input name="photos" type="file" accept=".mp4,.mov,video/mp4,video/quicktime" required></label><label class="choix consent"><input type="checkbox" name="accord" required> Je suis autorisé·e à transmettre cette vidéo aux mariés ; je respecte l’accord des personnes identifiables (ou de leur représentant légal).</label><div class="piege" aria-hidden="true"><label>Ne pas remplir<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div><p class="privacy-note">Les vidéos restent privées, sans publication automatique. <a href="confidentialite.html">Confidentialité</a></p><button class="btn" type="submit">Envoyer ma vidéo</button><p class="statut" role="status" aria-live="polite"></p></form></article>
 </div></div></section>
-<section id="faq" class="faq"><div class="contenu"><h2>Les petites questions</h2>
+<section id="faq" class="faq"><div class="contenu"><h2 class="repousse">Les petites questions</h2>
 <details><summary>Tout le monde est-il invité au repas ?</summary><p>Oui, bien sûr ! Indiquez-nous simplement si vous serez présents.</p></details>
 <details><summary>Comment modifier ma réponse ?</summary><p>Cliquez sur « Reprendre ma réponse » puis saisissez votre adresse e-mail et le code reçu après votre première réponse. Vous pouvez ajouter ou modifier des personnes.</p></details>
 <details><summary>Que faire si j'ai une allergie ou un régime particulier ?</summary><p>Vous pouvez l'indiquer pour chaque invité, ou nous contacter en privé.</p></details>
 <details><summary>Je cherche un logement, où regarder ?</summary><p>Consultez la rubrique <a href="#logement">Où dormir ?</a>.</p></details>
 </div></section>
+</div><!-- .aurora-zone -->
 </main>
 
 <footer>
@@ -474,7 +551,7 @@ html:not(.enhanced-site) .palette-final,.motion-off .palette-final{min-height:0;
     <img class="footer-logo" src="assets/logo-mariage.webp" alt="Logo du mariage : t-shirt et basket garnis de fleurs des champs" width="2048" height="2048" loading="lazy"><p class="footer-brand"><span class="nom-samuel">Samuel</span> <span class="esperluette">&amp;</span> <span class="nom-nathalie">Nathalie</span></p><p>24 juillet 2027</p><p>Une question ? <a href="contact.html">Contactez-nous</a></p><div class="footer-links"><a href="contact.html">Contact</a><a href="confidentialite.html">Confidentialité</a><a href="mentions-legales.html">Mentions légales</a></div>
   </div>
 </footer>
-<button type="button" class="motion-toggle" id="motion-toggle" aria-pressed="false" hidden><span aria-hidden="true">◉</span> <span id="motion-label">Mode accessibilité</span></button>
+<div class="motion-controls"><button type="button" class="motion-toggle" id="motion-toggle" aria-pressed="false" hidden><span aria-hidden="true">◉</span> <span id="motion-label">Mode accessibilité</span></button><div class="reading-ring" id="reading-ring" role="progressbar" aria-label="Progression de lecture" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><svg viewBox="0 0 44 44" aria-hidden="true"><circle class="ring-track" cx="22" cy="22" r="19" pathLength="100"/><circle class="ring-fill" cx="22" cy="22" r="19" pathLength="100"/></svg><span aria-hidden="true" id="reading-percent">0%</span></div></div>
 
 <script>
 /* =====================  À MODIFIER ICI  ===================== */
@@ -850,9 +927,38 @@ function countdown(){let left=Math.max(0,Math.floor((new Date("2027-07-24T14:00:
  const cards=groups.flatMap(grid=>Array.from(grid.children).map((card,i)=>({grid,card,i})));
  cards.forEach(({card})=>card.classList.add("assembly-card"));
  const story=document.getElementById("palette-story"),steps=[...story.querySelectorAll(".palette-step")],stage=story.querySelector(".palette-stage");
+ const advice=document.getElementById("conseils"),aurora=document.querySelector(".aurora-zone");
+ const ring=document.getElementById("reading-ring"),ringFill=ring.querySelector(".ring-fill"),ringText=document.getElementById("reading-percent");
+ ring.hidden=false;
+ function splitHeading(h,scatter){
+  const words=h.textContent.trim().split(/\s+/);h.setAttribute("aria-label",h.textContent.trim());h.replaceChildren();
+  let idx=0;const letters=[];
+  for(const [w,word] of words.entries()){
+   if(w)h.append(document.createTextNode(" "));
+   const wrap=document.createElement("span");wrap.className="letter-word";wrap.setAttribute("aria-hidden","true");
+   for(const c of Array.from(word)){
+    const a=document.createElement("span"),g=document.createElement("span");a.className="letter-anchor";g.className="letter-glyph";g.textContent=c;
+    if(scatter){g.style.setProperty("--lx",((Math.random()-.5)*140)+"px");g.style.setProperty("--ly",((Math.random()-.5)*100)+"px");g.style.setProperty("--lr",((Math.random()-.5)*85)+"deg");g.style.setProperty("--ld",Math.min(idx*26,520)+"ms");}
+    idx++;a.append(g);wrap.append(a);letters.push([a,g]);
+   }h.append(wrap);
+  }return letters;
+ }
+ splitHeading(advice.querySelector("h2"),true);
+ const faqTitle=document.querySelector("#faq .repousse"),faqLetters=splitHeading(faqTitle,false);
+ const pointerFine=matchMedia("(pointer:fine)");
+ const resetLetters=()=>faqLetters.forEach(([,g])=>g.style.transform="");
+ faqTitle.addEventListener("pointermove",e=>{
+  if(reduced()||!pointerFine.matches||e.pointerType==="touch")return;
+  for(const [a,g] of faqLetters){const r=a.getBoundingClientRect(),dx=r.left+r.width/2-e.clientX,dy=r.top+r.height/2-e.clientY,d=Math.hypot(dx,dy)||1,f=Math.max(0,1-d/120)**2*34;g.style.transform="translate("+(dx/d*f)+"px,"+(dy/d*f)+"px)";}
+ });
+ faqTitle.addEventListener("pointerleave",resetLetters);
+ document.querySelectorAll(".souvenir-card[data-jour-j]").forEach(card=>{
+  card.addEventListener("pointermove",e=>{if(reduced()||!pointerFine.matches||!card.classList.contains("ferme"))return;const r=card.getBoundingClientRect();card.style.setProperty("--light-x",(e.clientX-r.left)+"px");card.style.setProperty("--light-y",(e.clientY-r.top)+"px");});
+  card.addEventListener("pointerleave",()=>{card.style.removeProperty("--light-x");card.style.removeProperty("--light-y");});
+ });
  let raf=0,navVisible=null,lastPalette=-1;
  const clamp=x=>Math.max(0,Math.min(1,x));
- const ease=x=>1-Math.pow(1-x,3);
+ 
  function draw(){
   raf=0;const still=reduced(),vh=window.innerHeight;
   const show=still||title.getBoundingClientRect().bottom<=0;
@@ -861,16 +967,21 @@ function countdown(){let left=Math.max(0,Math.floor((new Date("2027-07-24T14:00:
    nav.inert=!show;nav.setAttribute("aria-hidden",String(!show));
   }
   root.style.setProperty("--nav-height",show?nav.offsetHeight+"px":"0px");
-  const stacked=window.innerWidth<900;
   for(const {grid,card,i} of cards){
+   const stacked=window.innerWidth<(grid.classList.contains("hebergement-grid")?900:851);
    const top=grid.getBoundingClientRect().top+(stacked?card.offsetTop:0);
-   const p=still?1:ease(clamp((vh*.94-top)/(vh*.48)));
-   const dist=stacked?Math.min(65,window.innerWidth*.15):Math.min(190,window.innerWidth*.14);
+   const dist=stacked?Math.min(50,window.innerWidth*.12):Math.min(170,window.innerWidth*.12);
    const direction=[-1,0,1][i%3];
-   card.style.setProperty("--assembly-x",(direction*dist*(1-p))+"px");
-   card.style.setProperty("--assembly-y",((direction===0?105:26)*(1-p))+"px");
-   card.style.setProperty("--assembly-opacity",String(.32+.68*p));
+   card.style.setProperty("--assembly-x",(direction*dist)+"px");
+   card.style.setProperty("--assembly-y",(direction===0?90:28)+"px");
+   card.style.setProperty("--assembly-delay",stacked?"0ms":(i%3*110)+"ms");
+   if(still||top<vh*.88)card.classList.add("assembly-entered");
   }
+  if(still||advice.getBoundingClientRect().top<vh*.82)advice.classList.add("sun-entered");
+  const ar=aurora.getBoundingClientRect();aurora.classList.toggle("aurora-visible",!still&&ar.top<vh&&ar.bottom>0);
+  const height=document.documentElement.scrollHeight-vh;
+  const percent=height>0?Math.round(clamp(window.scrollY/height)*100):100;
+  ringFill.style.strokeDashoffset=String(100-percent);ringText.textContent=percent+"%";ring.setAttribute("aria-valuenow",String(percent));
   // Palette : le panneau fixe est limité à son chapitre, pas au reste du site.
   let active=0, best=Infinity;
   for(let i=0;i<steps.length;i++){const r=steps[i].getBoundingClientRect();const d=Math.abs(r.top+r.height/2-vh*.5);if(d<best){best=d;active=i;}}
@@ -879,7 +990,7 @@ function countdown(){let left=Math.max(0,Math.floor((new Date("2027-07-24T14:00:
  }
  function queue(){if(!raf)raf=requestAnimationFrame(draw);}
  function mode(){
-  const still=reduced();root.classList.toggle("motion-off",still);
+  const still=reduced();root.classList.toggle("motion-off",still);if(still)resetLetters();
   toggle.setAttribute("aria-pressed",String(still));label.textContent=still?"Accessibilité : activée":"Mode accessibilité";
   toggle.title=still?"Les animations décoratives sont désactivées":"Désactiver les animations décoratives";
   lastPalette=-1;queue();

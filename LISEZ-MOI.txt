@@ -1,0 +1,18 @@
+SITE DE MARIAGE — V0.12.2 — MISE À JOUR VISUELLE
+
+Sur le dépôt GitHub existant :
+1. Remplacer index.html à la racine.
+2. Ajouter assets/favicon.png et assets/soleil-aquarelle.webp dans le dossier assets existant.
+   Ne pas supprimer ni remplacer les autres assets.
+3. Vérifier si vous aviez modifié la CONFIG du site (annonce, date limite, etc.) : 
+   reporter les changements si nécessaire. L'URL Apps Script de la V0.12 est conservée.
+4. Si l'ancienne icône persiste, rafraîchir la page. Fermer puis rouvrir l'onglet si besoin.
+
+Ne pas remplacer jeu.html, game-stats.js, les autres pages ni Code.gs.
+Le correctif Apps Script V0.12.1 reste valable. Aucun nouveau déploiement Apps Script.
+
+En dessous de 851 px les trois cartes souvenirs sont empilées pour garder
+les formulaires lisibles. Les effets au survol sont adaptés à la souris ;
+sur téléphone, les informations restent visibles sans interaction.
+Le mode accessibilité neutralise les effets décoratifs et fonds animés.
+Le cercle de lecture reste disponible en mode accessibilité.
